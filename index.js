@@ -907,6 +907,31 @@ function debounce(func, wait) {
     };
 }
 
+function confirmResetProgress() {
+    if (confirm('Are you sure you want to reset all progress? This action cannot be undone.')) {
+        resetProgress();
+    }
+}
+
+// Expose functions to global scope for inline event handlers
+window.toggleSidebar = toggleSidebar;
+window.switchView = switchView;
+window.toggleTask = toggleTask;
+window.togglePriority = togglePriority;
+window.toggleReminder = toggleReminder;
+window.updateTaskNote = updateTaskNote;
+window.toggleDarkMode = toggleDarkMode;
+window.openGoalModal = openGoalModal;
+window.closeGoalModal = closeGoalModal;
+window.setWeeklyGoal = setWeeklyGoal;
+window.openExportModal = openExportModal;
+window.closeExportModal = closeExportModal;
+window.exportSummary = exportSummary;
+window.exportToPDF = exportToPDF;
+window.exportToCSV = exportToCSV;
+window.confirmResetProgress = confirmResetProgress;
+
+// Initialize event listeners
 document.getElementById('searchTasks').addEventListener('input', debounce(() => {
     renderSchedule();
     if (currentView === 'calendar') renderCalendar();
@@ -931,12 +956,6 @@ document.getElementById('statusFilter').addEventListener('change', () => {
     renderSchedule();
     if (currentView === 'calendar') renderCalendar();
 });
-
-function confirmResetProgress() {
-    if (confirm('Are you sure you want to reset all progress? This action cannot be undone.')) {
-        resetProgress();
-    }
-}
 
 // Initialize the application
 generateSchedule();
