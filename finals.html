@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streak Wise Mastery Tracker - Himanshu</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBuuerQP9EobQFaL0lOr4Pk_l_1duF9L4Q",
+    authDomain: "analysis-82e03.firebaseapp.com",
+    projectId: "analysis-82e03",
+    storageBucket: "analysis-82e03.firebasestorage.app",
+    messagingSenderId: "471858799087",
+    appId: "1:471858799087:web:a3b6adda8d782c00c5161a",
+    measurementId: "G-XK8RDVT4N1"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f7fafc;
+            min-height: 100vh;
+            color: #2d3748;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            font-size: 16px;
+        }
+
+        body.dark-mode {
+            background-color: #121212;
+            color: #e2e8f0;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #ffffff;
+            padding: 24px;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            height: 100%;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .dark-mode .sidebar {
+            background: #1e1e1e;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            background: #3182ce;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .user-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar-btn {
+            background: transparent;
+            border: none;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.875rem;
+            color: #2d3748;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .dark-mode .sidebar-btn {
+            color: #e2e8f0;
+        }
+
+        .sidebar-btn:hover {
+            background: #edf2f7;
+        }
+
+        .dark-mode .sidebar-btn:hover {
+            background: #374151;
+        }
+
+        .sidebar-btn.active {
+            background: #3182ce;
+            color: #ffffff;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 1100;
+        }
+
+        .content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 24px;
+        }
+
+        .header {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: relative;
+            text-align: center;
+        }
+
+        .dark-mode .header {
+            background: #1e1e1e;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-box {
+            max-width: 500px;
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        .search-box:hover {
+            border-color: #2d6bc9;
+           
+        }
+
+        .dark-mode .search-box {
+            background: #374151;
+            border-color: #4a5568;
+            color: #e2e8f0;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #3182ce;
+        }
+
+        .date-time {
+            position: absolute;
+            top: 25px;
+            right: 20px;
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        .dark-mode .date-time {
+            color: #a0aec0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dark-mode .stat-card {
+            background: #1e1e1e;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.875rem;
+            margin-top: 8px;
+        }
+
+        .dark-mode .stat-label {
+            color: #a0aec0;
+        }
+
+        .controls {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .controls {
+            background: #1e1e1e;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            column-gap: 16px;
+            row-gap: 24px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 4px;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .control-input, .control-select {
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .dark-mode .control-input, .dark-mode .control-select {
+            background: #374151;
+            border-color: #4a5568;
+            color: #e2e8f0;
+        }
+
+        .control-input:focus, .control-select:focus {
+            outline: none;
+            border-color: #3182ce;
+        }
+
+        .btn {
+            background: #3182ce;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background: #2b6cb0;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #38a169;
+        }
+
+        .btn-secondary:hover {
+            background: #2f855a;
+        }
+
+        .btn-danger {
+            background: #e53e3e;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .progress-section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .progress-section {
+            background: #1e1e1e;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .dark-mode .progress-bar {
+            background: #4a5568;
+        }
+
+        .progress {
+            height: 100%;
+            background: #3182ce;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .subject-progress {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .subject-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 12px;
+            border-left: 4px solid #3182ce;
+        }
+
+        .dark-mode .subject-card {
+            background: #374151;
+        }
+
+        .subject-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subject-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .dark-mode .subject-bar {
+            background: #4a5568;
+        }
+
+        .subject-progress-fill {
+            height: 100%;
+            background: #3182ce;
+            transition: width 0.5s ease;
+        }
+
+        .milestones {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .milestone {
+            background: #edf2f7;
+            padding: 8px 16px;
+            border-radius: 16px;
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        .milestone.achieved {
+            background: #38a169;
+            color: #ffffff;
+        }
+
+        .dark-mode .milestone {
+            background: #4a5568;
+        }
+
+        .dark-mode .milestone.achieved {
+            background: #2f855a;
+        }
+
+        .schedule-container {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .schedule-container {
+            background: #1e1e1e;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .day-block {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-left: 4px solid #3182ce;
+            transition: box-shadow 0.2s ease;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .dark-mode .day-block {
+            background: #374151;
+        }
+
+        .day-block.today {
+            border-left: 4px solid #38a169;
+        }
+
+        .day-block:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .day-block.completed {
+            border-left-color: #38a169;
+            background: #f0fff4;
+        }
+
+        .dark-mode .day-block.completed {
+            background: #276749;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .day-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .day-progress {
+            font-size: 0.875rem;
+            color: #718096;
+            background: #edf2f7;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        .dark-mode .day-progress {
+            background: #4a5568;
+            color: #e2e8f0;
+        }
+
+        .task-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: #ffffff;
+            border-radius: 8px;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .dark-mode .task-item {
+            background: #1e1e1e;
+        }
+
+        .task-item:hover {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .task-item.priority {
+            border-left: 4px solid #e53e3e;
+        }
+
+        .task-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #3182ce;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .task-checkbox:checked {
+            background: #3182ce;
+            border-color: #3182ce;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 0.875rem;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #718096;
+        }
+
+        .dark-mode .task-item.completed .task-text {
+            color: #a0aec0;
+        }
+
+        .priority-toggle, .reminder-toggle, .timer-btn {
+            background: none;
+            border: none;
+            color: #3182ce;
+            cursor: pointer;
+            font-size: 0.75rem;
+            margin-left: 8px;
+        }
+
+        .priority-toggle:hover, .reminder-toggle:hover, .timer-btn:hover {
+            text-decoration: underline;
+        }
+
+        .task-note {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-top: 8px;
+            resize: vertical;
+        }
+
+        .dark-mode .task-note {
+            background: #374151;
+            border-color: #4a5568;
+            color: #e2e8f0;
+        }
+
+        .task-note:focus {
+            outline: none;
+            border-color: #3182ce;
+        }
+
+        .calendar-view {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .dark-mode .calendar-day {
+            background: #1e1e1e;
+            border-color: #4a5568;
+        }
+
+        .calendar-day:hover {
+            border-color: #3182ce;
+            background: #edf2f7;
+        }
+
+        .dark-mode .calendar-day:hover {
+            background: #374151;
+        }
+
+        .calendar-day.completed {
+            background: #38a169;
+            color: #ffffff;
+            border-color: #38a169;
+        }
+
+        .calendar-day.partial {
+            background: #dd6b20;
+            color: #ffffff;
+            border-color: #dd6b20;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        .dark-mode .modal-content {
+            background: #1e1e1e;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+
+        .close {
+            color: #718096;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .dark-mode .close {
+            color: #a0aec0;
+        }
+
+        .close:hover {
+            color: #2d3748;
+        }
+
+        .dark-mode .close:hover {
+            color: #e2e8f0;
+        }
+
+        .modal-body {
+            padding: 15px 0;
+        }
+
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .export-card {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dark-mode .export-card {
+            background: #374151;
+            border-color: #4a5568;
+        }
+
+        .export-card:hover {
+            background: #edf2f7;
+            transform: translateY(-2px);
+        }
+
+        .dark-mode .export-card:hover {
+            background: #4a5568;
+        }
+
+        .insights-section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .insights-section {
+            background: #1e1e1e;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .insight-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .dark-mode .insight-card {
+            background: #374151;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .content {
+                margin-left: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-view {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .date-time {
+                top: 60px;
+                right: 20px;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="user-icon">H</div>
+                <div class="user-name">Himanshu</div>
+            </div>
+            <div class="sidebar-menu">
+                <button class="sidebar-btn active" onclick="switchView('list')">List View</button>
+                <button class="sidebar-btn" onclick="switchView('calendar')">Calendar View</button>
+                <button class="sidebar-btn" onclick="switchView('analytics')">Analytics</button>
+                <button class="sidebar-btn" onclick="openExportModal()">Export Progress</button>
+                <button class="sidebar-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+                <button class="sidebar-btn" onclick="openGoalModal()">Set Weekly Goal</button>
+            </div>
+        </div>
+        <div class="hamburger" onclick="toggleSidebar()">☰</div>
+        <div class="content">
+            <div class="header">
+                <input type="text" id="searchTasks" class="search-box" placeholder="Search tasks...">
+                <div class="date-time" id="dateTime"></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalProgress">0%</span>
+                    <span class="stat-label">Overall Progress</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="completedTasks">0</span>
+                    <span class="stat-label">Tasks Completed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="currentStreak">0</span>
+                    <span class="stat-label">Current Streak</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="daysRemaining">551</span>
+                    <span class="stat-label">Days Remaining</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label for="monthFilter">Filter by Month</label>
+                        <select id="monthFilter" class="control-select">
+                            <option value="">All Months</option>
+                            <option value="2025-6">July 2025</option>
+                            <option value="2025-7">August 2025</option>
+                            <option value="2025-8">September 2025</option>
+                            <option value="2025-9">October 2025</option>
+                            <option value="2025-10">November 2025</option>
+                            <option value="2025-11">December 2025</option>
+                            <option value="2026-0">January 2026</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="subjectFilter">Filter by Subject</label>
+                        <select id="subjectFilter" class="control-select">
+                            <option value="">All Subjects</option>
+                            <option value="Accounting">Accounting</option>
+                            <option value="Business Law">Business Law</option>
+                            <option value="Quantitative Aptitude">Quantitative Aptitude</option>
+                            <option value="Economics">Economics</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="priorityFilter">Filter by Priority</label>
+                        <select id="priorityFilter" class="control-select">
+                            <option value="">All Tasks</option>
+                            <option value="high">High Priority</option>
+                            <option value="normal">Normal Priority</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="statusFilter">Filter by Status</label>
+                        <select id="statusFilter" class="control-select">
+                            <option value="">All Tasks</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Actions</label>
+                        <div class="btn-group">
+                            <button class="btn btn-secondary" onclick="exportSummary()">Quick Summary</button>
+                            <button class="btn btn-danger" onclick="resetProgress()">Reset Progress</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <h3>Overall Progress</h3>
+                <div class="progress-bar">
+                    <div id="progress" class="progress" style="width: 0%"></div>
+                </div>
+                <div class="subject-progress" id="subjectProgress"></div>
+                <div class="milestones" id="milestones"></div>
+            </div>
+
+            <div class="schedule-container">
+                <div id="listView">
+                    <div id="schedule"></div>
+                </div>
+                <div id="calendarView" class="hidden">
+                    <div class="calendar-view" id="calendar"></div>
+                </div>
+                <div id="analyticsView" class="hidden">
+                    <canvas id="weeklyProgressChart" width="400" height="200"></canvas>
+                    <canvas id="subjectProgressChart" width="400" height="200" style="margin-top: 24px;"></canvas>
+                    <canvas id="subjectDistributionChart" width="400" height="200" style="margin-top: 24px;"></canvas>
+                    <div class="insights-section">
+                        <h3>Performance Insights</h3>
+                        <div class="insights-grid" id="insights"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="exportModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Export Options</h2>
+                        <span class="close" onclick="closeExportModal()">×</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="export-options">
+                            <div class="export-card" onclick="exportToPDF()">
+                                <h3>PDF Report</h3>
+                                <p>Summary of progress and milestones</p>
+                            </div>
+                            <div class="export-card" onclick="exportToCSV()">
+                                <h3>CSV File</h3>
+                                <p>Detailed schedule data</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="goalModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Set Weekly Goal</h2>
+                        <span class="close" onclick="closeGoalModal()">×</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="control-group">
+                            <label for="weeklyGoal">Weekly Completion Goal (%)</label>
+                            <input type="number" id="weeklyGoal" class="control-input" min="0" max="100" value="50">
+                            <button class="btn" onclick="setWeeklyGoal()" style="margin-top: 16px;">Set Goal</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const subjects = [
+            { subject: "Accounting", chapters: ["Theoretical Framework", "Accounting Process", "BRS & Inventories", "Depreciation", "Bills of Exchange", "Final Accounts", "NPO Accounts", "Incomplete Records", "Partnership Accounts", "Company Accounts"] },
+            { subject: "Business Law", chapters: ["Indian Contract Act", "Sale of Goods Act", "Indian Partnership Act", "LLP Act", "Companies Act", "Negotiable Instruments Act"] },
+            { subject: "Quantitative Aptitude", chapters: ["Ratios & Proportions", "Equations", "Math of Finance", "Permutations & Combinations", "Sequences & Series", "Limits & Continuity", "Statistics - Central Tendency", "Dispersion", "Probability", "Correlation & Regression", "Index Numbers", "Logical Reasoning"] },
+            { subject: "Economics", chapters: ["Introduction to Economics", "Demand & Supply", "Theory of Production", "Price Determination", "National Income", "Business Cycles", "Public Finance", "Money Market", "International Trade", "Indian Economy"] }
+        ];
+
+        let schedule = [];
+        let currentView = 'list';
+        let weeklyChart, subjectChart, distributionChart;
+        let weeklyGoal = 50;
+        let timers = {};
+
+        function formatDate(date) {
+            return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function formatDateTime(date) {
+            return `${formatDate(date)}, ${date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('dateTime').textContent = formatDateTime(now);
+        }
+
+        function generateSchedule() {
+            schedule = [];
+            const startDate = new Date();
+            const targetDate = new Date('2026-01-15T00:00:00+05:30');
+            const totalDays = Math.ceil((targetDate - startDate) / (1000 * 60 * 60 * 24));
+
+            for (let i = 0; i < totalDays; i++) {
+                const currentDate = new Date(startDate);
+                currentDate.setDate(startDate.getDate() + i);
+
+                let dailyTasks = [];
+                subjects.forEach(subject => {
+                    const totalChapters = subject.chapters.length;
+                    const daysPerChapter = Math.ceil(totalDays / totalChapters);
+                    const chapterIndex = Math.floor(i / daysPerChapter) % totalChapters;
+                    const chapter = subject.chapters[chapterIndex];
+
+                    dailyTasks.push({
+                        subject: subject.subject,
+                        chapter: chapter,
+                        hours: 2,
+                        id: `${i}-${subject.subject}`,
+                        completed: false,
+                        priority: false,
+                        reminder: false,
+                        notes: '',
+                        timeSpent: 0
+                    });
+                });
+
+                schedule.push({
+                    date: currentDate,
+                    formattedDate: formatDate(currentDate),
+                    day: i + 1,
+                    tasks: dailyTasks
+                });
+            }
+
+            loadProgress();
+            renderSchedule();
+            updateProgress();
+            renderSubjectProgress();
+            renderMilestones();
+            if (currentView === 'analytics') {
+                renderAnalytics();
+            }
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('schedule');
+            const searchTerm = document.getElementById('searchTasks').value.toLowerCase();
+            const subjectFilter = document.getElementById('subjectFilter').value;
+            const monthFilter = document.getElementById('monthFilter').value;
+            const priorityFilter = document.getElementById('priorityFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const today = new Date();
+
+            container.innerHTML = '';
+
+            const sortedSchedule = [...schedule].sort((a, b) => {
+                const aIsToday = a.date.toDateString() === today.toDateString();
+                const bIsToday = b.date.toDateString() === today.toDateString();
+                if (aIsToday && !bIsToday) return -1;
+                if (!aIsToday && bIsToday) return 1;
+                if (a.date < today && b.date >= today) return 1;
+                if (b.date < today && a.date >= today) return -1;
+                return a.date - b.date;
+            });
+
+            sortedSchedule.forEach((day, index) => {
+                if (monthFilter) {
+                    const [filterYear, filterMonth] = monthFilter.split('-').map(Number);
+                    if (day.date.getMonth() !== filterMonth || day.date.getFullYear() !== filterYear) return;
+                }
+
+                const filteredTasks = day.tasks.filter(task =>
+                    (task.subject.toLowerCase().includes(searchTerm) ||
+                     task.chapter.toLowerCase().includes(searchTerm)) &&
+                    (!subjectFilter || task.subject === subjectFilter) &&
+                    (!priorityFilter || (priorityFilter === 'high' && task.priority) || (priorityFilter === 'normal' && !task.priority)) &&
+                    (!statusFilter || (statusFilter === 'completed' && task.completed) || (statusFilter === 'pending' && !task.completed))
+                );
+
+                if (filteredTasks.length === 0) return;
+
+                const completedTasks = day.tasks.filter(task => task.completed).length;
+                const totalTasks = day.tasks.length;
+                const dayProgress = Math.round((completedTasks / totalTasks) * 100);
+                const isToday = day.date.toDateString() === today.toDateString();
+
+                const block = document.createElement('div');
+                block.className = `day-block ${completedTasks === totalTasks ? 'completed' : ''} ${isToday ? 'today' : ''}`;
+
+                const tasksHTML = filteredTasks.map(task => `
+                    <div class="task-item ${task.completed ? 'completed' : ''} ${task.priority ? 'priority' : ''} ${task.reminder ? 'reminder' : ''}">
+                        <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} 
+                               onchange="toggleTask('${task.id}')" id="${task.id}">
+                        <div class="task-text">
+                            <strong>${task.subject}</strong>: ${task.chapter} (${task.hours}h)
+                            ${task.priority ? '<span style="color: #e53e3e; margin-left: 8px;">★ Priority</span>' : ''}
+                            <div style="font-size: 0.75rem; color: #718096;">Time Spent: ${formatTime(task.timeSpent)}</div>
+                        </div>
+                        <div>
+                            <button class="priority-toggle" onclick="togglePriority('${task.id}')">
+                                ${task.priority ? 'Remove Priority' : 'Mark Priority'}
+                            </button>
+                            <button class="reminder-toggle" onclick="toggleReminder('${task.id}')">
+                                ${task.reminder ? 'Remove Reminder' : 'Set Reminder'}
+                            </button>
+                            <button class="timer-btn" onclick="toggleTimer('${task.id}')">
+                                ${timers[task.id] ? 'Stop Timer' : 'Start Timer'}
+                            </button>
+                        </div>
+                        <textarea class="task-note" placeholder="Add notes..." onchange="updateTaskNote('${task.id}', this.value)">${task.notes}</textarea>
+                    </div>
+                `).join('');
+
+                block.innerHTML = `
+                    <div class="day-header">
+                        <div class="day-title">Day ${day.day} - ${day.formattedDate}</div>
+                        <div class="day-progress">${dayProgress}% Complete</div>
+                    </div>
+                    <div class="task-list">
+                        ${tasksHTML}
+                    </div>
+                `;
+
+                container.appendChild(block);
+            });
+        }
+
+        function formatTime(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            return `${hours}h ${minutes}m`;
+        }
+
+        function toggleTimer(taskId) {
+            if (timers[taskId]) {
+                clearInterval(timers[taskId]);
+                delete timers[taskId];
+            } else {
+                timers[taskId] = setInterval(() => {
+                    const [dayIndex, subject] = taskId.split('-');
+                    const day = schedule[parseInt(dayIndex)];
+                    const task = day.tasks.find(t => t.subject === subject);
+                    if (task) {
+                        task.timeSpent += 1;
+                        saveProgress();
+                        renderSchedule();
+                        if (currentView === 'analytics') {
+                            renderAnalytics();
+                        }
+                    }
+                }, 1000);
+            }
+            renderSchedule();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        function renderCalendar() {
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+
+            const monthFilter = document.getElementById('monthFilter').value;
+            schedule.forEach((day, index) => {
+                if (monthFilter) {
+                    const [filterYear, filterMonth] = monthFilter.split('-').map(Number);
+                    if (day.date.getMonth() !== filterMonth || day.date.getFullYear() !== filterYear) return;
+                }
+
+                const completedTasks = day.tasks.filter(task => task.completed).length;
+                const totalTasks = day.tasks.length;
+                const progress = completedTasks / totalTasks;
+
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+
+                if (progress === 1) {
+                    dayElement.classList.add('completed');
+                } else if (progress > 0) {
+                    dayElement.classList.add('partial');
+                }
+
+                dayElement.innerHTML = `
+                    <div style="font-size: 0.75rem; font-weight: 600;">${day.day}</div>
+                    <div style="font-size: 0.7rem; margin-top: 4px;">${Math.round(progress * 100)}%</div>
+                `;
+
+                dayElement.onclick = () => scrollToDay(index);
+                calendar.appendChild(dayElement);
+            });
+        }
+
+        function scrollToDay(dayIndex) {
+            switchView('list');
+            const dayBlocks = document.querySelectorAll('.day-block');
+            if (dayBlocks[dayIndex]) {
+                dayBlocks[dayIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function toggleTask(taskId) {
+            const [dayIndex, subject] = taskId.split('-');
+            const day = schedule[parseInt(dayIndex)];
+            const task = day.tasks.find(t => t.subject === subject);
+
+            if (task) {
+                task.completed = !task.completed;
+                saveProgress();
+                updateProgress();
+                renderSubjectProgress();
+                renderMilestones();
+                checkWeeklyGoal();
+                if (currentView === 'list') {
+                    renderSchedule();
+                } else if (currentView === 'calendar') {
+                    renderCalendar();
+                } else if (currentView === 'analytics') {
+                    renderAnalytics();
+                }
+            }
+        }
+
+        function togglePriority(taskId) {
+            const [dayIndex, subject] = taskId.split('-');
+            const day = schedule[parseInt(dayIndex)];
+            const task = day.tasks.find(t => t.subject === subject);
+
+            if (task) {
+                task.priority = !task.priority;
+                saveProgress();
+                renderSchedule();
+            }
+        }
+
+        function toggleReminder(taskId) {
+            const [dayIndex, subject] = taskId.split('-');
+            const day = schedule[parseInt(dayIndex)];
+            const task = day.tasks.find(t => t.subject === subject);
+
+            if (task) {
+                task.reminder = !task.reminder;
+                saveProgress();
+                renderSchedule();
+            }
+        }
+
+        function updateTaskNote(taskId, note) {
+            const [dayIndex, subject] = taskId.split('-');
+            const day = schedule[parseInt(dayIndex)];
+            const task = day.tasks.find(t => t.subject === subject);
+
+            if (task) {
+                task.notes = note;
+                saveProgress();
+            }
+        }
+
+        function updateProgress() {
+            const totalTasks = schedule.reduce((sum, day) => sum + day.tasks.length, 0);
+            const completedTasks = schedule.reduce((sum, day) =>
+                sum + day.tasks.filter(task => task.completed).length, 0);
+
+            const progressPercent = totalTasks > 0 ? ((completedTasks / totalTasks) * 100).toFixed(1) : 0;
+
+            const progressBar = document.getElementById('progress');
+            const updateProgressBar = (start, end) => {
+                progressBar.style.width = `${start}%`;
+                if (start < end) {
+                    requestAnimationFrame(() => updateProgressBar(start + 0.5, end));
+                }
+            };
+            updateProgressBar(parseFloat(progressBar.style.width) || 0, progressPercent);
+
+            document.getElementById('totalProgress').textContent = progressPercent + '%';
+            document.getElementById('completedTasks').textContent = completedTasks;
+
+            const currentStreak = calculateStreak();
+            document.getElementById('currentStreak').textContent = currentStreak;
+
+            const today = new Date();
+            const targetDate = new Date('2026-01-15T00:00:00+05:30');
+            const daysRemaining = Math.max(0, Math.ceil((targetDate - today) / (1000 * 60 * 60 * 24)));
+            document.getElementById('daysRemaining').textContent = daysRemaining;
+        }
+
+        function calculateStreak() {
+            let streak = 0;
+            const today = new Date();
+            const startDate = new Date(schedule[0].date);
+
+            for (let i = schedule.length - 1; i >= 0; i--) {
+                const day = schedule[i];
+                const dayDate = new Date(startDate);
+                dayDate.setDate(startDate.getDate() + i);
+
+                if (dayDate > today) continue;
+
+                const completedTasks = day.tasks.filter(task => task.completed).length;
+                const totalTasks = day.tasks.length;
+
+                if (completedTasks === totalTasks) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+
+            return streak;
+        }
+
+        function renderSubjectProgress() {
+            const container = document.getElementById('subjectProgress');
+            container.innerHTML = '';
+
+            subjects.forEach(subject => {
+                const subjectTasks = schedule.flatMap(day =>
+                    day.tasks.filter(task => task.subject === subject.subject)
+                );
+                const completedSubjectTasks = subjectTasks.filter(task => task.completed).length;
+                const totalSubjectTasks = subjectTasks.length;
+                const subjectProgress = totalSubjectTasks > 0 ?
+                    ((completedSubjectTasks / totalSubjectTasks) * 100).toFixed(1) : 0;
+
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+
+                card.innerHTML = `
+                    <div class="subject-name">${subject.subject}</div>
+                    <div class="subject-bar">
+                        <div class="subject-progress-fill" style="width: ${subjectProgress}%"></div>
+                    </div>
+                    <div style="font-size: 0.75rem; color: #718096; margin-top: 4px;">
+                        ${completedSubjectTasks}/${totalSubjectTasks} tasks (${subjectProgress}%)
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function renderMilestones() {
+            const container = document.getElementById('milestones');
+            container.innerHTML = '';
+
+            const totalTasks = schedule.reduce((sum, day) => sum + day.tasks.length, 0);
+            const completedTasks = schedule.reduce((sum, day) =>
+                sum + day.tasks.filter(task => task.completed).length, 0);
+            const progressPercent = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
+
+            const milestones = [
+                { threshold: 25, label: '25% Complete' },
+                { threshold: 50, label: '50% Complete' },
+                { threshold: 75, label: '75% Complete' },
+                { threshold: 100, label: '100% Complete' }
+            ];
+
+            milestones.forEach(milestone => {
+                const milestoneElement = document.createElement('div');
+                milestoneElement.className = `milestone ${progressPercent >= milestone.threshold ? 'achieved' : ''}`;
+                milestoneElement.textContent = milestone.label;
+                container.appendChild(milestoneElement);
+            });
+        }
+
+        function checkWeeklyGoal() {
+            const weeklyData = [];
+            for (let week = 0; week < Math.ceil(schedule.length / 7); week++) {
+                const weekStart = week * 7;
+                const weekEnd = Math.min(weekStart + 7, schedule.length);
+                let weekCompleted = 0;
+                let weekTotal = 0;
+
+                for (let day = weekStart; day < weekEnd; day++) {
+                    if (schedule[day]) {
+                        const dayTasks = schedule[day].tasks;
+                        weekTotal += dayTasks.length;
+                        weekCompleted += dayTasks.filter(task => task.completed).length;
+                    }
+                }
+
+                weeklyData.push({
+                    week: week + 1,
+                    progress: weekTotal > 0 ? (weekCompleted / weekTotal) * 100 : 0
+                });
+            }
+
+            const currentWeek = weeklyData[Math.floor((new Date() - new Date(schedule[0].date)) / (1000 * 60 * 60 * 24 * 7))];
+            if (currentWeek && currentWeek.progress >= weeklyGoal) {
+                alert(`Congratulations! You've achieved your weekly goal of ${weeklyGoal}% completion for Week ${currentWeek.week}!`);
+            }
+        }
+
+        function switchView(view) {
+            currentView = view;
+
+            document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[onclick="switchView('${view}')"]`)?.classList.add('active');
+
+            document.getElementById('listView').classList.toggle('hidden', view !== 'list');
+            document.getElementById('calendarView').classList.toggle('hidden', view !== 'calendar');
+            document.getElementById('analyticsView').classList.toggle('hidden', view !== 'analytics');
+
+            if (view === 'calendar') {
+                renderCalendar();
+            } else if (view === 'analytics') {
+                renderAnalytics();
+            }
+
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        }
+
+        function renderAnalytics() {
+            const weeklyData = [];
+            for (let week = 0; week < Math.ceil(schedule.length / 7); week++) {
+                const weekStart = week * 7;
+                const weekEnd = Math.min(weekStart + 7, schedule.length);
+                let weekCompleted = 0;
+                let weekTotal = 0;
+
+                for (let day = weekStart; day < weekEnd; day++) {
+                    if (schedule[day]) {
+                        const dayTasks = schedule[day].tasks;
+                        weekTotal += dayTasks.length;
+                        weekCompleted += dayTasks.filter(task => task.completed).length;
+                    }
+                }
+
+                weeklyData.push({
+                    week: week + 1,
+                    progress: weekTotal > 0 ? (weekCompleted / weekTotal) * 100 : 0
+                });
+            }
+
+            if (weeklyChart) weeklyChart.destroy();
+            weeklyChart = new Chart(document.getElementById('weeklyProgressChart'), {
+                type: 'line',
+                data: {
+                    labels: weeklyData.map(data => `Week ${data.week}`),
+                    datasets: [{
+                        label: 'Weekly Progress',
+                        data: weeklyData.map(data => data.progress),
+                        borderColor: '#3182ce',
+                        backgroundColor: 'rgba(49, 130, 206, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 100, title: { display: true, text: 'Progress (%)' } },
+                        x: { title: { display: true, text: 'Weeks' } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: 'Weekly Progress' },
+                        tooltip: { enabled: true }
+                    },
+                    animation: { duration: 1000 }
+                }
+            });
+
+            const subjectData = subjects.map(subject => {
+                const subjectTasks = schedule.flatMap(day =>
+                    day.tasks.filter(task => task.subject === subject.subject)
+                );
+                const completedSubjectTasks = subjectTasks.filter(task => task.completed).length;
+                const totalSubjectTasks = subjectTasks.length;
+                return {
+                    subject: subject.subject,
+                    progress: totalSubjectTasks > 0 ? (completedSubjectTasks / totalSubjectTasks) * 100 : 0
+                };
+            });
+
+            if (subjectChart) subjectChart.destroy();
+            subjectChart = new Chart(document.getElementById('subjectProgressChart'), {
+                type: 'bar',
+                data: {
+                    labels: subjectData.map(data => data.subject),
+                    datasets: [{
+                        label: 'Subject Progress',
+                        data: subjectData.map(data => data.progress),
+                        backgroundColor: ['#3182ce', '#38a169', '#dd6b20', '#805ad5']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 100, title: { display: true, text: 'Progress (%)' } },
+                        x: { title: { display: true, text: 'Subjects' } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: 'Subject-wise Progress' },
+                        tooltip: { enabled: true }
+                    },
+                    animation: { duration: 1000 }
+                }
+            });
+
+            const distributionData = subjects.map(subject => {
+                const subjectTasks = schedule.flatMap(day =>
+                    day.tasks.filter(task => task.subject === subject.subject)
+                );
+                return subjectTasks.length;
+            });
+
+            if (distributionChart) distributionChart.destroy();
+            distributionChart = new Chart(document.getElementById('subjectDistributionChart'), {
+                type: 'pie',
+                data: {
+                    labels: subjects.map(subject => subject.subject),
+                    datasets: [{
+                        data: distributionData,
+                        backgroundColor: ['#3182ce', '#38a169', '#dd6b20', '#805ad5']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'right' },
+                        title: { display: true, text: 'Task Distribution by Subject' },
+                        tooltip: { enabled: true }
+                    },
+                    animation: { duration: 1000 }
+                }
+            });
+
+            const insightsContainer = document.getElementById('insights');
+            insightsContainer.innerHTML = '';
+
+            const avgCompletionTime = schedule.flatMap(day => day.tasks)
+                .filter(task => task.completed && task.timeSpent > 0)
+                .reduce((sum, task) => sum + task.timeSpent, 0) /
+                schedule.flatMap(day => day.tasks).filter(task => task.completed).length || 0;
+
+            const subjectDifficulty = subjects.map(subject => {
+                const subjectTasks = schedule.flatMap(day => day.tasks.filter(task => task.subject === subject.subject));
+                const avgTime = subjectTasks.filter(task => task.completed).reduce((sum, task) => sum + task.timeSpent, 0) /
+                    subjectTasks.filter(task => task.completed).length || 0;
+                return { subject: subject.subject, avgTime };
+            });
+
+            const insights = [
+                { label: 'Average Completion Time', value: formatTime(avgCompletionTime) },
+                { label: 'Most Time-Intensive Subject', value: subjectDifficulty.reduce((max, curr) => curr.avgTime > max.avgTime ? curr : max, { avgTime: 0 }).subject || 'N/A' },
+                { label: 'Tasks with Notes', value: schedule.flatMap(day => day.tasks).filter(task => task.notes).length },
+                { label: 'Reminders Set', value: schedule.flatMap(day => day.tasks).filter(task => task.reminder).length }
+            ];
+
+            insights.forEach(insight => {
+                const card = document.createElement('div');
+                card.className = 'insight-card';
+                card.innerHTML = `
+                    <div style="font-weight: 600">${insight.label}</div>
+                    <div style="font-size: 0.875rem; color: #718096;">${insight.value}</div>
+                `;
+                insightsContainer.appendChild(card);
+            });
+        }
+
+        function saveProgress() {
+            const progressData = {
+                schedule: schedule,
+                weeklyGoal: weeklyGoal
+            };
+            window.studyTrackerData = JSON.stringify(progressData);
+        }
+
+        function loadProgress() {
+            if (window.studyTrackerData) {
+                try {
+                    const data = JSON.parse(window.studyTrackerData);
+                    if (data.schedule) {
+                        data.schedule.forEach((savedDay, index) => {
+                            if (schedule[index]) {
+                                savedDay.tasks.forEach((savedTask, taskIndex) => {
+                                    if (schedule[index].tasks[taskIndex]) {
+                                        schedule[index].tasks[taskIndex].completed = savedTask.completed;
+                                        schedule[index].tasks[taskIndex].priority = savedTask.priority || false;
+                                        schedule[index].tasks[taskIndex].reminder = savedTask.reminder || false;
+                                        schedule[index].tasks[taskIndex].notes = savedTask.notes || '';
+                                        schedule[index].tasks[taskIndex].timeSpent = savedTask.timeSpent || 0;
+                                    }
+                                });
+                            }
+                        });
+                    }
+                    weeklyGoal = data.weeklyGoal || 50;
+                    document.getElementById('weeklyGoal').value = weeklyGoal;
+                } catch (e) {
+                    console.error('Error loading progress:', e);
+                }
+            }
+        }
+
+        function resetProgress() {
+            schedule.forEach(day => {
+                day.tasks.forEach(task => {
+                    task.completed = false;
+                    task.priority = false;
+                    task.reminder = false;
+                    task.notes = '';
+                    task.timeSpent = 0;
+                });
+            });
+            weeklyGoal = 50;
+            document.getElementById('weeklyGoal').value = weeklyGoal;
+            Object.keys(timers).forEach(taskId => clearInterval(timers[taskId]));
+            timers = {};
+            window.studyTrackerData = null;
+            renderSchedule();
+            updateProgress();
+            renderSubjectProgress();
+            renderMilestones();
+            if (currentView === 'analytics') {
+                renderAnalytics();
+            }
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            saveProgress();
+        }
+
+        function openGoalModal() {
+            document.getElementById('goalModal').style.display = 'flex';
+            document.body.classList.add('modal-open');
+        }
+
+        function closeGoalModal() {
+            document.getElementById('goalModal').style.display = 'none';
+            document.body.classList.remove('modal-open');
+        }
+
+        function setWeeklyGoal() {
+            weeklyGoal = parseInt(document.getElementById('weeklyGoal').value) || 50;
+            saveProgress();
+            checkWeeklyGoal();
+            closeGoalModal();
+        }
+
+        function exportSummary() {
+            const totalTasks = schedule.reduce((sum, day) => sum + day.tasks.length, 0);
+            const completedTasks = schedule.reduce((sum, day) =>
+                sum + day.tasks.filter(task => task.completed).length, 0);
+            const progressPercent = totalTasks > 0 ? ((completedTasks / totalTasks) * 100).toFixed(1) : 0;
+
+            let summary = `Mastery Tracker Summary - Himanshu\n\n`;
+            summary += `Generated on: ${new Date().toLocaleDateString()}\n`;
+            summary += `Overall Progress: ${progressPercent}%\n`;
+            summary += `Tasks Completed: ${completedTasks}/${totalTasks}\n`;
+            summary += `Current Streak: ${calculateStreak()} days\n`;
+            summary += `Days Remaining: ${document.getElementById('daysRemaining').textContent}\n`;
+            summary += `Weekly Goal: ${weeklyGoal}%\n\n`;
+            summary += `Subject-wise Progress:\n`;
+            subjects.forEach(subject => {
+                const subjectTasks = schedule.flatMap(day =>
+                    day.tasks.filter(task => task.subject === subject.subject)
+                );
+                const completedSubjectTasks = subjectTasks.filter(task => task.completed).length;
+                const totalSubjectTasks = subjectTasks.length;
+                const subjectProgress = totalSubjectTasks > 0 ?
+                    ((completedSubjectTasks / totalSubjectTasks) * 100).toFixed(1) : 0;
+                summary += `- ${subject.subject}: ${completedSubjectTasks}/${totalSubjectTasks} tasks (${subjectProgress}%)\n`;
+            });
+
+            const blob = new Blob([summary], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Mastery_Summary_${new Date().toISOString().split('T')[0]}.txt`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportToPDF() {
+            const totalTasks = schedule.reduce((sum, day) => sum + day.tasks.length, 0);
+            const completedTasks = schedule.reduce((sum, day) =>
+                sum + day.tasks.filter(task => task.completed).length, 0);
+            const progressPercent = totalTasks > 0 ? ((completedTasks / totalTasks) * 100).toFixed(1) : 0;
+
+            let subjectStats = '';
+            subjects.forEach(subject => {
+                const subjectTasks = schedule.flatMap(day =>
+                    day.tasks.filter(task => task.subject === subject.subject)
+                );
+                const completedSubjectTasks = subjectTasks.filter(task => task.completed).length;
+                const totalSubjectTasks = subjectTasks.length;
+                const subjectProgress = totalSubjectTasks > 0 ?
+                    ((completedSubjectTasks / totalSubjectTasks) * 100).toFixed(1) : 0;
+
+                subjectStats += `
+                    <div style="margin: 10px 0; padding: 10px; border-left: 4px solid #3182ce;">
+                        <strong>${subject.subject}</strong>: ${completedSubjectTasks}/${totalSubjectTasks} tasks (${subjectProgress}%)
+                    </div>
+                `;
+            });
+
+            const milestones = [
+                { threshold: 25, label: '25% Complete' },
+                { threshold: 50, label: '50% Complete' },
+                { threshold: 75, label: '75% Complete' },
+                { threshold: 100, label: '100% Complete' }
+            ].filter(m => progressPercent >= m.threshold).map(m => `<li>${m.label}</li>`).join('');
+
+            const notesSummary = schedule.flatMap(day => day.tasks)
+                .filter(task => task.notes)
+                .map(task => `<li><strong>${task.subject} - ${task.chapter}</strong>: ${task.notes}</li>`)
+                .slice(0, 5).join('');
+
+            const content = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Mastery Tracker Report - Himanshu</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; color: #2d3748; }
+                        .header { text-align: center; margin-bottom: 20px; }
+                        .stats { display: flex; justify-content: space-around; margin: 20px 0; }
+                        .stat { text-align: center; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px; }
+                        .progress-bar { width: 100%; height: 12px; background: #e2e8f0; border-radius: 6px; margin: 20px 0; }
+                        .progress { height: 100%; background: #3182ce; border-radius: 6px; }
+                        @media print { body { margin: 0; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>Mastery Tracker Report - Himanshu</h1>
+                        <p>Generated on ${new Date().toLocaleDateString()}</p>
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>${progressPercent}%</h3>
+                            <p>Overall Progress</p>
+                        </div>
+                        <div class="stat">
+                            <h3>${completedTasks}</h3>
+                            <p>Tasks Completed</p>
+                        </div>
+                        <div class="stat">
+                            <h3>${calculateStreak()}</h3>
+                            <p>Current Streak</p>
+                        </div>
+                        <div class="stat">
+                            <h3>${document.getElementById('daysRemaining').textContent}</h3>
+                            <p>Days Remaining</p>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: ${progressPercent}%"></div>
+                    </div>
+                    <h2>Subject-wise Progress</h2>
+                    ${subjectStats}
+                    <h2>Achievements</h2>
+                    <ul>${milestones || '<li>No milestones achieved yet.</li>'}</ul>
+                    <h2>Key Task Notes</h2>
+                    <ul>${notesSummary || '<li>No notes added yet.</li>'}</ul>
+                    <h2>Weekly Goal</h2>
+                    <p>${weeklyGoal}% completion per week</p>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([content], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const printWindow = window.open(url, '_blank');
+            printWindow.onload = function () {
+                printWindow.print();
+                setTimeout(() => {
+                    printWindow.close();
+                    URL.revokeObjectURL(url);
+                }, 1000);
+            };
+
+            closeExportModal();
+        }
+
+        function exportToCSV() {
+            let csvContent = 'Date,Day,Subject,Chapter,Hours,Status,Priority,Reminder,Notes,TimeSpent\n';
+            schedule.forEach(day => {
+                day.tasks.forEach(task => {
+                    csvContent += `"${day.formattedDate}",${day.day},"${task.subject}","${task.chapter}",${task.hours},${task.completed ? 'Completed' : 'Pending'},${task.priority ? 'High' : 'Normal'},${task.reminder ? 'Yes' : 'No'},"${task.notes.replace(/"/g, '""')}",${formatTime(task.timeSpent)}\n`;
+                });
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Mastery_Schedule_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            URL.revokeObjectURL(url);
+
+            closeExportModal();
+        }
+
+        function openExportModal() {
+            document.getElementById('exportModal').style.display = 'flex';
+            document.body.classList.add('modal-open');
+        }
+
+        function closeExportModal() {
+            document.getElementById('exportModal').style.display = 'none';
+            document.body.classList.remove('modal-open');
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        document.getElementById('searchTasks').addEventListener('input', debounce(() => {
+            renderSchedule();
+            if (currentView === 'calendar') renderCalendar();
+        }, 300));
+
+        document.getElementById('subjectFilter').addEventListener('change', () => {
+            renderSchedule();
+            if (currentView === 'calendar') renderCalendar();
+        });
+
+        document.getElementById('monthFilter').addEventListener('change', () => {
+            renderSchedule();
+            if (currentView === 'calendar') renderCalendar();
+        });
+
+        document.getElementById('priorityFilter').addEventListener('change', () => {
+            renderSchedule();
+            if (currentView === 'calendar') renderCalendar();
+        });
+
+        document.getElementById('statusFilter').addEventListener('change', () => {
+            renderSchedule();
+            if (currentView === 'calendar') renderCalendar();
+        });
+
+        generateSchedule();
+        switchView('list');
+        loadProgress();
+        updateProgress();
+        renderSubjectProgress();
+        renderMilestones();
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                document.getElementById('sidebar').classList.add('open');
+            } else if (!document.getElementById('sidebar').classList.contains('open')) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        });
+
+        function confirmResetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This action cannot be undone.')) {
+                resetProgress();
+            }
+        }
+    </script>
+</body>
+</html>
