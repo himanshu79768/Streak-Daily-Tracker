@@ -142,32 +142,71 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
-        .search-box {
+          .search-box {
             max-width: 500px;
             width: 100%;
             padding: 10px;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
+            padding-left: 2.5rem;
+            border: #ebebeb;
+   border-radius: 12px;
             font-size: 0.8rem;
             margin: 0 auto;
             display: block;
+            outline: none;
+  background-color: #f0f0f0;
+ color: #0d0c22;
+  transition: 0.3s ease;
+  letter-spacing: 1px;
         }
         
         .search-box:hover {
-            border-color: #2d6bc9;
-           
+         border-color: #2d6bc9;
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(45, 107, 201, 0.1);
         }
 
-        .dark-mode .search-box {
-            background: #374151;
-            border-color: #4a5568;
-            color: #e2e8f0;
-        }
+       .dark-mode .search-box {
+  background: #374151;
+  border-color: #4a5568;
+  color: #e2e8f0;
+}
+
+.dark-mode .search-box:hover {
+  border-color: #2d6bc9;
+  background-color: #4a5568;
+  box-shadow: 0 0 0 4px rgba(45, 107, 201, 0.1);
+}
+
+.dark-mode .search-box:focus {
+  border-color: #3182ce;
+  background-color: #4a5568;
+  box-shadow: 0 0 0 4px rgba(45, 107, 201, 0.1);
+}
 
         .search-box:focus {
-            outline: none;
-            border-color: #3182ce;
+           outline: none;
+  border-color: #3182ce;
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(45, 107, 201, 0.1);
         }
+
+
+ .icon {
+  position: absolute;
+  left: 0.75rem;
+  fill: #9e9ea7;
+  width: 1rem;
+  height: 1rem;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  position: relative;
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+}
 
         .date-time {
             position: absolute;
@@ -813,9 +852,19 @@
         <div class="hamburger" onclick="toggleSidebar()">☰</div>
         <div class="content">
             <div class="header">
-                <input type="text" id="searchTasks" class="search-box" placeholder="Search tasks...">
+                 <div class="group">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+      <g>
+        <path
+          d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"
+        ></path>
+      </g>
+    </svg>
+                <input type="text" id="searchTasks" class="search-box" placeholder="Search Task">
                 <div class="date-time" id="dateTime"></div>
             </div>
+            </div>
+
 
             <div class="stats-grid">
                 <div class="stat-card">
