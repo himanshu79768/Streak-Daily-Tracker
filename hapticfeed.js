@@ -7,24 +7,42 @@ let audioContext;
 let isDebouncing = false;
 
 // Volume control (0.0 to 1.0)
-let hapticVolume = 0.2; // Increased from 0.1 to 0.3
+let hapticVolume = 0.2;
+
+// Settings for enabling/disabling feedback
+let hapticEnabled = true;
+let soundEnabled = true;
 
 // Function to initialize audio context
 function initAudioContext() {
     if (!audioContext) {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioContext.state === 'suspended') {
+            // Resume AudioContext on first user interaction
+            document.addEventListener('click', () => {
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+            }, { once: true });
+            document.addEventListener('touchstart', () => {
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+            }, { once: true });
+        }
     }
 }
 
 // Function to create soft sound
-function createSoftSound() {
+function createSoftSound(isHamburger = false) {
     initAudioContext();
 
     const oscillator = audioContext.createOscillator();
     const gainNode = audioContext.createGain();
 
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(440, audioContext.currentTime); // A4 note
+    // Distinct sound for hamburger menu
+    oscillator.type = isHamburger ? 'triangle' : 'sine';
+    oscillator.frequency.setValueAtTime(isHamburger ? 660 : 440, audioContext.currentTime);
 
     gainNode.gain.setValueAtTime(0, audioContext.currentTime);
     gainNode.gain.linearRampToValueAtTime(hapticVolume, audioContext.currentTime + 0.01);
@@ -52,6 +70,7 @@ function isInteractiveElement(element) {
     return interactiveElements.includes(element.tagName.toLowerCase()) || 
            interactiveElements.some(selector => element.matches(selector)) ||
            element.classList.contains('interactive') ||
+           element.classList.contains('hamburger') ||
            element.getAttribute('tabindex') === '0';
 }
 
@@ -65,13 +84,13 @@ function addHapticFeedback(event) {
     // Check if the clicked element or its parent is interactive
     while (target && target !== document.body) {
         if (isInteractiveElement(target)) {
-            // Trigger vibration
-            if ('vibrate' in navigator) {
-                navigator.vibrate(50); // Short vibration, 50ms
+            const isHamburger = target.classList.contains('hamburger');
+            if (hapticEnabled && 'vibrate' in navigator) {
+                navigator.vibrate(isHamburger ? [100, 50, 100] : 50); // Distinct pattern for hamburger
             }
-
-            // Play soft sound
-            createSoftSound();
+            if (soundEnabled) {
+                createSoftSound(isHamburger);
+            }
             break;
         }
         target = target.parentElement;
@@ -82,3 +101,19 @@ function addHapticFeedback(event) {
         isDebouncing = false;
     }, 100);
 }
+
+// Wrap toggleSidebar to add haptic feedback
+const originalToggleSidebar = toggleSidebar || function() {};
+toggleSidebar = function(event) {
+    originalToggleSidebar.call(this, event); // Call original function
+    if (hapticEnabled && 'vibrate' in navigator) {
+        navigator.vibrate([100, 50, 100]); // Distinct pattern for hamburger
+    }
+    if (soundEnabled) {
+        createSoftSound(true);
+    }
+};
+
+// Attach event listeners for other interactive elements
+document.addEventListener('click', addHapticFeedback);
+document.addEventListener('touchstart', addHapticFeedback);
