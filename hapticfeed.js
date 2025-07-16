@@ -33,16 +33,15 @@ function initAudioContext() {
     }
 }
 
-// Function to create soft sound
-function createSoftSound(isHamburger = false) {
+// Function to create soft sound (uniform for all elements)
+function createSoftSound() {
     initAudioContext();
 
     const oscillator = audioContext.createOscillator();
     const gainNode = audioContext.createGain();
 
-    // Distinct sound for hamburger menu
-    oscillator.type = isHamburger ? 'triangle' : 'sine';
-    oscillator.frequency.setValueAtTime(isHamburger ? 660 : 440, audioContext.currentTime);
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(440, audioContext.currentTime); // A4 note, 440Hz
 
     gainNode.gain.setValueAtTime(0, audioContext.currentTime);
     gainNode.gain.linearRampToValueAtTime(hapticVolume, audioContext.currentTime + 0.01);
@@ -84,12 +83,11 @@ function addHapticFeedback(event) {
     // Check if the clicked element or its parent is interactive
     while (target && target !== document.body) {
         if (isInteractiveElement(target)) {
-            const isHamburger = target.classList.contains('hamburger');
             if (hapticEnabled && 'vibrate' in navigator) {
-                navigator.vibrate(isHamburger ? [100, 50, 100] : 50); // Distinct pattern for hamburger
+                navigator.vibrate(50); // Uniform 50ms vibration
             }
             if (soundEnabled) {
-                createSoftSound(isHamburger);
+                createSoftSound(); // Uniform sine wave sound
             }
             break;
         }
@@ -102,15 +100,15 @@ function addHapticFeedback(event) {
     }, 100);
 }
 
-// Wrap toggleSidebar to add haptic feedback
+// Wrap toggleSidebar to add uniform haptic feedback
 const originalToggleSidebar = toggleSidebar || function() {};
 toggleSidebar = function(event) {
     originalToggleSidebar.call(this, event); // Call original function
     if (hapticEnabled && 'vibrate' in navigator) {
-        navigator.vibrate([100, 50, 100]); // Distinct pattern for hamburger
+        navigator.vibrate(50); // Uniform 50ms vibration
     }
     if (soundEnabled) {
-        createSoftSound(true);
+        createSoftSound(); // Uniform sine wave sound
     }
 };
 
