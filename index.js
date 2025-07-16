@@ -204,10 +204,9 @@ function toggleTimer(taskId) {
 }
 
 function toggleSidebar() {
-    const sidebar = document.getElementById('sidebar');
-        const overlay = document.getElementById('overlay');
-        const isOpen = sidebar.classList.toggle('open'); // Use existing 'open' class
-        overlay.classList.toggle('open', isOpen); // Sync overlay with sidebar state
+    document.getElementById('sidebar').classList.toggle('open');
+    const overlay = document.querySelector('#overlay');
+        overlay.classList.toggle('active');
 }
 
 function renderCalendar() {
