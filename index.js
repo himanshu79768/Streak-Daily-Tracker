@@ -453,21 +453,24 @@ function checkWeeklyGoal() {
 function switchView(view) {
     currentView = view;
 
-    document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelector(`[onclick="switchView('${view}')"]`)?.classList.add('active');
+        document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`[onclick="switchView('${view}')"]`)?.classList.add('active');
 
-    document.getElementById('listView').classList.toggle('hidden', view !== 'list');
-    document.getElementById('calendarView').classList.toggle('hidden', view !== 'calendar');
-    document.getElementById('analyticsView').classList.toggle('hidden', view !== 'analytics');
+        document.getElementById('listView').classList.toggle('hidden', view !== 'list');
+        document.getElementById('calendarView').classList.toggle('hidden', view !== 'calendar');
+        document.getElementById('analyticsView').classList.toggle('hidden', view !== 'analytics');
 
-    if (view === 'calendar') {
-        renderCalendar();
-    } else if (view === 'analytics') {
-        renderAnalytics();
-    }
+        if (view === 'calendar') {
+            renderCalendar();
+        } else if (view === 'analytics') {
+            renderAnalytics();
+        }
 
-    if (window.innerWidth <= 768) {
-        document.getElementById('sidebar').classList.remove('open');
+        if (window.innerWidth <= 768) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.remove('open'); // Close sidebar on mobile
+            overlay.classList.remove('open');
     }
 }
 
