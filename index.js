@@ -205,6 +205,8 @@ function toggleTimer(taskId) {
 
 function toggleSidebar() {
     document.getElementById('sidebar').classList.toggle('open');
+    const overlay = document.querySelector('#overlay');
+        overlay.classList.toggle('active');
 }
 
 function renderCalendar() {
