@@ -363,7 +363,10 @@ function renderSubjectProgress() {
     const container = document.getElementById('subjectProgress');
     container.innerHTML = '';
 
-    subjects.forEach(subject => {
+    // Define color classes for subjects
+    const borderColors = ['border-blue', 'border-green', 'border-red', 'border-yellow'];
+
+    subjects.forEach((subject, index) => {
         const subjectTasks = schedule.flatMap(day =>
             day.tasks.filter(task => task.subject === subject.subject)
         );
@@ -373,7 +376,10 @@ function renderSubjectProgress() {
             ((completedSubjectTasks / totalSubjectTasks) * 100).toFixed(1) : 0;
 
         const card = document.createElement('div');
-        card.className = 'subject-card';
+
+        // Assign subject-card + a border color class based on index
+        const colorClass = borderColors[index % borderColors.length];
+        card.className = `subject-card ${colorClass}`;
 
         card.innerHTML = `
             <div class="subject-name">${subject.subject}</div>
@@ -388,6 +394,7 @@ function renderSubjectProgress() {
         container.appendChild(card);
     });
 }
+
 
 function renderMilestones() {
     const container = document.getElementById('milestones');
