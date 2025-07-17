@@ -215,9 +215,18 @@ function toggleTimer(taskId) {
 }
 
 function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
-    const overlay = document.querySelector('#overlay');
-        overlay.classList.toggle('active');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+    
+    // Toggle body scroll based on sidebar state
+    if (sidebar.classList.contains('open')) {
+        document.body.classList.add('modal-open');
+    } else {
+        document.body.classList.remove('modal-open');
+    }
 }
 
 function renderCalendar() {
@@ -468,24 +477,25 @@ function checkWeeklyGoal() {
 function switchView(view) {
     currentView = view;
 
-        document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelector(`[onclick="switchView('${view}')"]`)?.classList.add('active');
+    document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`[onclick="switchView('${view}')"]`)?.classList.add('active');
 
-        document.getElementById('listView').classList.toggle('hidden', view !== 'list');
-        document.getElementById('calendarView').classList.toggle('hidden', view !== 'calendar');
-        document.getElementById('analyticsView').classList.toggle('hidden', view !== 'analytics');
+    document.getElementById('listView').classList.toggle('hidden', view !== 'list');
+    document.getElementById('calendarView').classList.toggle('hidden', view !== 'calendar');
+    document.getElementById('analyticsView').classList.toggle('hidden', view !== 'analytics');
 
-        if (view === 'calendar') {
-            renderCalendar();
-        } else if (view === 'analytics') {
-            renderAnalytics();
-        }
+    if (view === 'calendar') {
+        renderCalendar();
+    } else if (view === 'analytics') {
+        renderAnalytics();
+    }
 
-        if (window.innerWidth <= 768) {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('overlay');
-            sidebar.classList.remove('open'); // Close sidebar on mobile
-            overlay.classList.remove('open');
+    if (window.innerWidth <= 768) {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.classList.remove('modal-open'); // Add this line to ensure body scroll is enabled
     }
 }
 
