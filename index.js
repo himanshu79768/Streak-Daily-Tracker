@@ -149,7 +149,7 @@ function renderSchedule() {
                 <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} 
                        onchange="toggleTask('${task.id}')" id="${task.id}">
                 <div class="task-text">
-                    <strong>${task.subject}</strong>: ${task.chapter} (${task.hours}h)
+                    <strong>${task.subject}</strong>: ${task.chapter})
                     ${task.priority ? '<span style="color: #e53e3e; margin-left: 8px;">★ Priority</span>' : ''}
                 </div>
                 <div>
