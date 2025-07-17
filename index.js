@@ -46,7 +46,8 @@ function updateDateTime() {
 
 function generateSchedule() {
     schedule = [];
-    const startDate = new Date();
+    // Fixed start date - this should never change
+    const startDate = new Date('2024-07-17T00:00:00+05:30'); // Set your actual start date here
     const targetDate = new Date('2026-01-15T00:00:00+05:30');
     const totalDays = Math.ceil((targetDate - startDate) / (1000 * 60 * 60 * 24));
 
@@ -77,7 +78,7 @@ function generateSchedule() {
         schedule.push({
             date: currentDate,
             formattedDate: formatDate(currentDate),
-            day: i + 1,
+            day: i + 1, // Fixed day number that never changes
             tasks: dailyTasks
         });
     }
@@ -103,13 +104,16 @@ function renderSchedule() {
 
     container.innerHTML = '';
 
+    // Modified sorting: current and future dates first, then past dates at bottom
     const sortedSchedule = [...schedule].sort((a, b) => {
-        const aIsToday = a.date.toDateString() === today.toDateString();
-        const bIsToday = b.date.toDateString() === today.toDateString();
-        if (aIsToday && !bIsToday) return -1;
-        if (!aIsToday && bIsToday) return 1;
-        if (a.date < today && b.date >= today) return 1;
-        if (b.date < today && a.date >= today) return -1;
+        const aIsPast = a.date < today.setHours(0, 0, 0, 0);
+        const bIsPast = b.date < today.setHours(0, 0, 0, 0);
+        
+        // If one is past and other is not, put past dates at bottom
+        if (aIsPast && !bIsPast) return 1;
+        if (!aIsPast && bIsPast) return -1;
+        
+        // Within same category (past or current/future), sort by date
         return a.date - b.date;
     });
 
@@ -133,9 +137,10 @@ function renderSchedule() {
         const totalTasks = day.tasks.length;
         const dayProgress = Math.round((completedTasks / totalTasks) * 100);
         const isToday = day.date.toDateString() === today.toDateString();
+        const isPast = day.date < today.setHours(0, 0, 0, 0);
 
         const block = document.createElement('div');
-        block.className = `day-block ${completedTasks === totalTasks ? 'completed' : ''} ${isToday ? 'today' : ''}`;
+        block.className = `day-block ${completedTasks === totalTasks ? 'completed' : ''} ${isToday ? 'today' : ''} ${isPast ? 'past' : ''}`;
 
         const tasksHTML = filteredTasks.map(task => `
             <div class="task-item ${task.completed ? 'completed' : ''} ${task.priority ? 'priority' : ''} ${task.reminder ? 'reminder' : ''}">
@@ -174,7 +179,6 @@ function renderSchedule() {
         container.appendChild(block);
     });
 }
-
 function formatTime(seconds) {
     const hours = Math.floor(seconds / 3600);
     const minutes = Math.floor((seconds % 3600) / 60);
