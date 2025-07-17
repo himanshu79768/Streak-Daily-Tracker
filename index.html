@@ -664,36 +664,51 @@ transform: translateX(0%);
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
  .day-block {
-            background: #f7fafc;
-            border-radius: 8px;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-left: 4px solid #3182ce;
-            transition: box-shadow 0.2s ease;
-            opacity: 0;
-            animation: fadeIn 0.5s ease forwards;
-        }
+    background: #f7fafc;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-left: 4px solid #3182ce;
+    transition: box-shadow 0.2s ease;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
 
-        .dark-mode .day-block {
-            background: #414040;
-        }
+.dark-mode .day-block {
+    background: #414040;
+}
 
-        .day-block.today {
-            border-left: 4px solid #38a169;
-        }
+.day-block.today {
+    border-left: 4px solid #38a169;
+}
 
-        .day-block:hover {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
+.day-block:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
 
-        .day-block.completed {
-            border-left-color: #38a169;
-            background: #f0fff4;
-        }
+.day-block.completed {
+    border-left-color: #38a169;
+    background: #f0fff4;
+}
 
-        .dark-mode .day-block.completed {
-            background: #276749;
-        }
+.dark-mode .day-block.completed {
+    background: #276749;
+}
+
+.day-block.past {
+    border-left: 4px solid #e53e3e; /* Red border for passed days */
+    background: #fff1f0; /* Light red background for completed past days */
+}
+
+.dark-mode .day-block.past {
+    background: #4a2c2a; /* Darker red background for dark mode */
+    border-left: 4px solid #e53e3e;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
         .day-header {
             display: flex;
             justify-content: space-between;
