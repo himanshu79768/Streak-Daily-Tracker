@@ -1229,14 +1229,17 @@ transform: translateX(0%);
                     <div class="calendar-view" id="calendar"></div>
                 </div>
                 <div id="analyticsView" class="hidden">
-                    <canvas id="weeklyProgressChart" width="400" height="200"></canvas>
-                    <canvas id="subjectProgressChart" width="400" height="200" style="margin-top: 24px;"></canvas>
-                    <canvas id="subjectDistributionChart" width="400" height="200" style="margin-top: 24px;"></canvas>
-                    <div class="insights-section">
-                        <h3>Performance Insights</h3>
-                        <div class="insights-grid" id="insights"></div>
-                    </div>
-                </div>
+  <div class="chart-container">
+    <canvas id="weeklyProgressChart"></canvas>
+  </div>
+  <div class="chart-container">
+    <canvas id="subjectProgressChart"></canvas>
+  </div>
+  <div class="chart-container">
+    <canvas id="subjectDistributionChart"></canvas>
+  </div>
+  <div id="insights" class="insights-container"></div>
+</div>
             </div>
 
             <div id="exportModal" class="modal">
