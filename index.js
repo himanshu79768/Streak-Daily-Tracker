@@ -47,8 +47,8 @@ function updateDateTime() {
 function generateSchedule() {
     schedule = [];
     // Fixed start date - this should never change
-    const startDate = new Date('2024-07-17T00:00:00+05:30'); // Set your actual start date here
-    const targetDate = new Date('2026-01-15T00:00:00+05:30');
+    const startDate = new Date('2025-07-16T00:00:00+05:30'); // Updated to 16 July 2025
+    const targetDate = new Date('2026-01-15T00:00:00+05:30'); // Target date as specified
     const totalDays = Math.ceil((targetDate - startDate) / (1000 * 60 * 60 * 24));
 
     for (let i = 0; i < totalDays; i++) {
@@ -78,7 +78,7 @@ function generateSchedule() {
         schedule.push({
             date: currentDate,
             formattedDate: formatDate(currentDate),
-            day: i + 1, // Fixed day number that never changes
+            day: i + 1, // Day number starts at 1 for 16 July 2025
             tasks: dailyTasks
         });
     }
@@ -120,7 +120,7 @@ function renderSchedule() {
     sortedSchedule.forEach((day, index) => {
         if (monthFilter) {
             const [filterYear, filterMonth] = monthFilter.split('-').map(Number);
-            if (day.date.getMonth() !== filterMonth || day.date.getFullYear() !== filterYear) return;
+            if (day.date.getMonth() + 1 !== filterMonth || day.date.getFullYear() !== filterYear) return;
         }
 
         const filteredTasks = day.tasks.filter(task =>
@@ -141,6 +141,9 @@ function renderSchedule() {
 
         const block = document.createElement('div');
         block.className = `day-block ${completedTasks === totalTasks ? 'completed' : ''} ${isToday ? 'today' : ''} ${isPast ? 'past' : ''}`;
+
+        // Format the date as requested (e.g., "17 July 2025 - day 2")
+        const formattedDate = `${day.date.getDate()} ${day.date.toLocaleString('en-US', { month: 'long' })} ${day.date.getFullYear()} - day ${day.day}${isPast ? ' (passed days)' : ''}`;
 
         const tasksHTML = filteredTasks.map(task => `
             <div class="task-item ${task.completed ? 'completed' : ''} ${task.priority ? 'priority' : ''} ${task.reminder ? 'reminder' : ''}">
@@ -168,7 +171,7 @@ function renderSchedule() {
 
         block.innerHTML = `
             <div class="day-header">
-                <div class="day-title">Day ${day.day} - ${day.formattedDate}</div>
+                <div class="day-title">${formattedDate}</div>
                 <div class="day-progress">${dayProgress}% Complete</div>
             </div>
             <div class="task-list">
