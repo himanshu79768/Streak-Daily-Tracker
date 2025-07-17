@@ -92,6 +92,54 @@ function generateSchedule() {
         renderAnalytics();
     }
 }
+function generateSchedule() {
+    schedule = [];
+    // Fixed start date - this should never change
+    const startDate = new Date('2025-07-16T00:00:00+05:30'); // Updated to 16 July 2025
+    const targetDate = new Date('2026-01-15T00:00:00+05:30'); // Target date as specified
+    const totalDays = Math.ceil((targetDate - startDate) / (1000 * 60 * 60 * 24));
+
+    for (let i = 0; i < totalDays; i++) {
+        const currentDate = new Date(startDate);
+        currentDate.setDate(startDate.getDate() + i);
+
+        let dailyTasks = [];
+        subjects.forEach(subject => {
+            const totalChapters = subject.chapters.length;
+            const daysPerChapter = Math.ceil(totalDays / totalChapters);
+            const chapterIndex = Math.floor(i / daysPerChapter) % totalChapters;
+            const chapter = subject.chapters[chapterIndex];
+
+            dailyTasks.push({
+                subject: subject.subject,
+                chapter: chapter,
+                hours: 2,
+                id: `${i}-${subject.subject}`,
+                completed: false,
+                priority: false,
+                reminder: false,
+                notes: '',
+                timeSpent: 0
+            });
+        });
+
+        schedule.push({
+            date: currentDate,
+            formattedDate: formatDate(currentDate),
+            day: i + 1, // Day number starts at 1 for 16 July 2025
+            tasks: dailyTasks
+        });
+    }
+
+    loadProgress();
+    renderSchedule();
+    updateProgress();
+    renderSubjectProgress();
+    renderMilestones();
+    if (currentView === 'analytics') {
+        renderAnalytics();
+    }
+}
 
 function renderSchedule() {
     const container = document.getElementById('schedule');
@@ -120,10 +168,8 @@ function renderSchedule() {
     sortedSchedule.forEach((day, index) => {
         if (monthFilter) {
             const [filterYear, filterMonth] = monthFilter.split('-').map(Number);
-            // Fixed month comparison - JavaScript months are 0-indexed
-            if (day.date.getFullYear() !== filterYear || (day.date.getMonth() + 1) !== filterMonth) {
-                return;
-            }
+            // Fixed month comparison - JavaScript months are 0-indexed, filterMonth is 1-indexed
+            if (day.date.getFullYear() !== filterYear || day.date.getMonth() !== filterMonth - 1) return;
         }
 
         const filteredTasks = day.tasks.filter(task =>
@@ -229,10 +275,8 @@ function renderCalendar() {
     schedule.forEach((day, index) => {
         if (monthFilter) {
             const [filterYear, filterMonth] = monthFilter.split('-').map(Number);
-            // Fixed month comparison - JavaScript months are 0-indexed
-            if (day.date.getFullYear() !== filterYear || (day.date.getMonth() + 1) !== filterMonth) {
-                return;
-            }
+            // Fixed month comparison - JavaScript months are 0-indexed, filterMonth is 1-indexed
+            if (day.date.getFullYear() !== filterYear || day.date.getMonth() !== filterMonth - 1) return;
         }
 
         const completedTasks = day.tasks.filter(task => task.completed).length;
