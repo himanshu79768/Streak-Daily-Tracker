@@ -520,7 +520,7 @@ function calculateWeeklyProgress() {
     const weeklyData = [];
     const today = new Date();
     const startDate = new Date(schedule[0].date);
-
+    
     for (let week = 0; week < Math.ceil(schedule.length / 7); week++) {
         const weekStart = week * 7;
         const weekEnd = Math.min(weekStart + 7, schedule.length);
@@ -535,13 +535,11 @@ function calculateWeeklyProgress() {
             }
         }
 
-        const weekDate = new Date(startDate);
-        weekDate.setDate(startDate.getDate() + week * 7);
-
         weeklyData.push({
             week: week + 1,
-            label: `Week ${week + 1} (${formatDate(weekDate)})`,
-            progress: weekTotal > 0 ? (weekCompleted / weekTotal) * 100 : 0
+            progress: weekTotal > 0 ? (weekCompleted / weekTotal) * 100 : 0,
+            isCurrent: today >= new Date(startDate.getTime() + week * 7 * 24 * 60 * 60 * 1000) && 
+                      today < new Date(startDate.getTime() + (week + 1) * 7 * 24 * 60 * 60 * 1000)
         });
     }
     return weeklyData;
@@ -550,59 +548,63 @@ function calculateWeeklyProgress() {
 function renderWeeklyChart(weeklyData) {
     const ctx = document.getElementById('weeklyProgressChart').getContext('2d');
     
-    if (window.weeklyChart) {
-        window.weeklyChart.destroy();
-    }
-
-    window.weeklyChart = new Chart(ctx, {
+    if (weeklyChart) weeklyChart.destroy();
+    
+    weeklyChart = new Chart(ctx, {
         type: 'line',
         data: {
-            labels: weeklyData.map(data => data.label),
+            labels: weeklyData.map(data => `Week ${data.week}`),
             datasets: [{
                 label: 'Weekly Progress',
                 data: weeklyData.map(data => data.progress),
                 borderColor: '#3182ce',
-                backgroundColor: 'rgba(49, 130, 206, 0.2)',
+                backgroundColor: 'rgba(49, 130, 206, 0.1)',
+                borderWidth: 2,
+                pointBackgroundColor: weeklyData.map(data => data.isCurrent ? '#e53e3e' : '#3182ce'),
+                pointRadius: weeklyData.map(data => data.isCurrent ? 6 : 4),
+                pointHoverRadius: 7,
                 fill: true,
-                tension: 0.4,
-                borderWidth: 2
+                tension: 0.3
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 100,
-                    title: {
-                        display: true,
-                        text: 'Progress (%)'
-                    }
-                },
-                x: {
-                    title: {
-                        display: true,
-                        text: 'Weeks'
-                    }
-                }
-            },
             plugins: {
-                legend: {
-                    display: false
-                },
-                title: {
-                    display: true,
-                    text: 'Weekly Progress',
-                    font: {
-                        size: 16
-                    }
+                legend: { display: false },
+                title: { 
+                    display: true, 
+                    text: 'Weekly Progress (%)',
+                    font: { size: 16 }
                 },
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            return `${context.parsed.y.toFixed(1)}%`;
+                            return `${context.parsed.y.toFixed(1)}% completion`;
                         }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: { 
+                        display: true, 
+                        text: 'Completion %',
+                        font: { weight: 'bold' }
+                    },
+                    ticks: {
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    }
+                },
+                x: {
+                    title: { 
+                        display: true, 
+                        text: 'Week Number',
+                        font: { weight: 'bold' }
                     }
                 }
             }
@@ -619,7 +621,9 @@ function calculateSubjectProgress() {
         const totalSubjectTasks = subjectTasks.length;
         return {
             subject: subject.subject,
-            progress: totalSubjectTasks > 0 ? (completedSubjectTasks / totalSubjectTasks) * 100 : 0
+            progress: totalSubjectTasks > 0 ? (completedSubjectTasks / totalSubjectTasks) * 100 : 0,
+            completed: completedSubjectTasks,
+            total: totalSubjectTasks
         };
     });
 }
@@ -627,57 +631,69 @@ function calculateSubjectProgress() {
 function renderSubjectChart(subjectData) {
     const ctx = document.getElementById('subjectProgressChart').getContext('2d');
     
-    if (window.subjectChart) {
-        window.subjectChart.destroy();
-    }
-
-    window.subjectChart = new Chart(ctx, {
+    if (subjectChart) subjectChart.destroy();
+    
+    subjectChart = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: subjectData.map(data => data.subject),
             datasets: [{
                 label: 'Subject Progress',
                 data: subjectData.map(data => data.progress),
-                backgroundColor: ['#3182ce', '#38a169', '#dd6b20', '#805ad5'],
-                borderColor: ['#1a4d8c', '#1f7a4a', '#b35318', '#5c3d9e'],
+                backgroundColor: [
+                    'rgba(62, 144, 32, 0.7)',
+                    'rgba(213, 58, 201, 0.7)',
+                    'rgba(56, 67, 211, 0.7)',
+                    'rgba(231, 195, 14, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(62, 144, 32, 1)',
+                    'rgba(213, 58, 201, 1)',
+                    'rgba(56, 67, 211, 1)',
+                    'rgba(231, 195, 14, 1)'
+                ],
                 borderWidth: 1
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 100,
-                    title: {
-                        display: true,
-                        text: 'Progress (%)'
-                    }
-                },
-                x: {
-                    title: {
-                        display: true,
-                        text: 'Subjects'
-                    }
-                }
-            },
             plugins: {
-                legend: {
-                    display: false
-                },
-                title: {
-                    display: true,
-                    text: 'Subject-wise Progress',
-                    font: {
-                        size: 16
-                    }
+                legend: { display: false },
+                title: { 
+                    display: true, 
+                    text: 'Subject-wise Progress (%)',
+                    font: { size: 16 }
                 },
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            return `${context.parsed.y.toFixed(1)}%`;
+                            const data = subjectData[context.dataIndex];
+                            return `${data.subject}: ${data.completed}/${data.total} tasks (${context.parsed.y.toFixed(1)}%)`;
                         }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: { 
+                        display: true, 
+                        text: 'Completion %',
+                        font: { weight: 'bold' }
+                    },
+                    ticks: {
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    }
+                },
+                x: {
+                    title: { 
+                        display: true, 
+                        text: 'Subjects',
+                        font: { weight: 'bold' }
                     }
                 }
             }
@@ -690,28 +706,33 @@ function calculateSubjectDistribution() {
         const subjectTasks = schedule.flatMap(day =>
             day.tasks.filter(task => task.subject === subject.subject)
         );
-        return {
-            subject: subject.subject,
-            count: subjectTasks.length
-        };
+        return subjectTasks.length;
     });
 }
 
 function renderDistributionChart(distributionData) {
     const ctx = document.getElementById('subjectDistributionChart').getContext('2d');
     
-    if (window.distributionChart) {
-        window.distributionChart.destroy();
-    }
-
-    window.distributionChart = new Chart(ctx, {
+    if (distributionChart) distributionChart.destroy();
+    
+    distributionChart = new Chart(ctx, {
         type: 'pie',
         data: {
-            labels: distributionData.map(data => data.subject),
+            labels: subjects.map(subject => subject.subject),
             datasets: [{
-                data: distributionData.map(data => data.count),
-                backgroundColor: ['#3182ce', '#38a169', '#dd6b20', '#805ad5'],
-                borderColor: ['#1a4d8c', '#1f7a4a', '#b35318', '#5c3d9e'],
+                data: distributionData,
+                backgroundColor: [
+                    'rgba(62, 144, 32, 0.7)',
+                    'rgba(213, 58, 201, 0.7)',
+                    'rgba(56, 67, 211, 0.7)',
+                    'rgba(231, 195, 14, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(62, 144, 32, 1)',
+                    'rgba(213, 58, 201, 1)',
+                    'rgba(56, 67, 211, 1)',
+                    'rgba(231, 195, 14, 1)'
+                ],
                 borderWidth: 1
             }]
         },
@@ -719,15 +740,18 @@ function renderDistributionChart(distributionData) {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: {
-                    position: 'right'
-                },
-                title: {
-                    display: true,
-                    text: 'Task Distribution by Subject',
-                    font: {
-                        size: 16
+                legend: { 
+                    position: 'right',
+                    labels: {
+                        font: {
+                            size: 12
+                        }
                     }
+                },
+                title: { 
+                    display: true, 
+                    text: 'Task Distribution by Subject',
+                    font: { size: 16 }
                 },
                 tooltip: {
                     callbacks: {
@@ -777,6 +801,7 @@ function renderInsights() {
         insightsContainer.appendChild(card);
     });
 }
+
 function saveProgress() {
     const progressData = {
         schedule: schedule,
