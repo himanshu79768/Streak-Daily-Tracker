@@ -500,7 +500,27 @@ function switchView(view) {
 }
 
 function renderAnalytics() {
+    // Weekly Progress Chart
+    const weeklyData = calculateWeeklyProgress();
+    renderWeeklyChart(weeklyData);
+
+    // Subject Progress Chart
+    const subjectData = calculateSubjectProgress();
+    renderSubjectChart(subjectData);
+
+    // Subject Distribution Chart
+    const distributionData = calculateSubjectDistribution();
+    renderDistributionChart(distributionData);
+
+    // Insights
+    renderInsights();
+}
+
+function calculateWeeklyProgress() {
     const weeklyData = [];
+    const today = new Date();
+    const startDate = new Date(schedule[0].date);
+
     for (let week = 0; week < Math.ceil(schedule.length / 7); week++) {
         const weekStart = week * 7;
         const weekEnd = Math.min(weekStart + 7, schedule.length);
@@ -515,42 +535,83 @@ function renderAnalytics() {
             }
         }
 
+        const weekDate = new Date(startDate);
+        weekDate.setDate(startDate.getDate() + week * 7);
+
         weeklyData.push({
             week: week + 1,
+            label: `Week ${week + 1} (${formatDate(weekDate)})`,
             progress: weekTotal > 0 ? (weekCompleted / weekTotal) * 100 : 0
         });
     }
+    return weeklyData;
+}
 
-    if (weeklyChart) weeklyChart.destroy();
-    weeklyChart = new Chart(document.getElementById('weeklyProgressChart'), {
+function renderWeeklyChart(weeklyData) {
+    const ctx = document.getElementById('weeklyProgressChart').getContext('2d');
+    
+    if (window.weeklyChart) {
+        window.weeklyChart.destroy();
+    }
+
+    window.weeklyChart = new Chart(ctx, {
         type: 'line',
         data: {
-            labels: weeklyData.map(data => `Week ${data.week}`),
+            labels: weeklyData.map(data => data.label),
             datasets: [{
                 label: 'Weekly Progress',
                 data: weeklyData.map(data => data.progress),
                 borderColor: '#3182ce',
                 backgroundColor: 'rgba(49, 130, 206, 0.2)',
                 fill: true,
-                tension: 0.4
+                tension: 0.4,
+                borderWidth: 2
             }]
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             scales: {
-                y: { beginAtZero: true, max: 100, title: { display: true, text: 'Progress (%)' } },
-                x: { title: { display: true, text: 'Weeks' } }
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: 'Progress (%)'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Weeks'
+                    }
+                }
             },
             plugins: {
-                legend: { display: false },
-                title: { display: true, text: 'Weekly Progress' },
-                tooltip: { enabled: true }
-            },
-            animation: { duration: 1000 }
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Weekly Progress',
+                    font: {
+                        size: 16
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.parsed.y.toFixed(1)}%`;
+                        }
+                    }
+                }
+            }
         }
     });
+}
 
-    const subjectData = subjects.map(subject => {
+function calculateSubjectProgress() {
+    return subjects.map(subject => {
         const subjectTasks = schedule.flatMap(day =>
             day.tasks.filter(task => task.subject === subject.subject)
         );
@@ -561,61 +622,129 @@ function renderAnalytics() {
             progress: totalSubjectTasks > 0 ? (completedSubjectTasks / totalSubjectTasks) * 100 : 0
         };
     });
+}
 
-    if (subjectChart) subjectChart.destroy();
-    subjectChart = new Chart(document.getElementById('subjectProgressChart'), {
+function renderSubjectChart(subjectData) {
+    const ctx = document.getElementById('subjectProgressChart').getContext('2d');
+    
+    if (window.subjectChart) {
+        window.subjectChart.destroy();
+    }
+
+    window.subjectChart = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: subjectData.map(data => data.subject),
             datasets: [{
                 label: 'Subject Progress',
                 data: subjectData.map(data => data.progress),
-                backgroundColor: ['#3182ce', '#38a169', '#dd6b20', '#805ad5']
+                backgroundColor: ['#3182ce', '#38a169', '#dd6b20', '#805ad5'],
+                borderColor: ['#1a4d8c', '#1f7a4a', '#b35318', '#5c3d9e'],
+                borderWidth: 1
             }]
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             scales: {
-                y: { beginAtZero: true, max: 100, title: { display: true, text: 'Progress (%)' } },
-                x: { title: { display: true, text: 'Subjects' } }
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: 'Progress (%)'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Subjects'
+                    }
+                }
             },
             plugins: {
-                legend: { display: false },
-                title: { display: true, text: 'Subject-wise Progress' },
-                tooltip: { enabled: true }
-            },
-            animation: { duration: 1000 }
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Subject-wise Progress',
+                    font: {
+                        size: 16
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.parsed.y.toFixed(1)}%`;
+                        }
+                    }
+                }
+            }
         }
     });
+}
 
-    const distributionData = subjects.map(subject => {
+function calculateSubjectDistribution() {
+    return subjects.map(subject => {
         const subjectTasks = schedule.flatMap(day =>
             day.tasks.filter(task => task.subject === subject.subject)
         );
-        return subjectTasks.length;
+        return {
+            subject: subject.subject,
+            count: subjectTasks.length
+        };
     });
+}
 
-    if (distributionChart) distributionChart.destroy();
-    distributionChart = new Chart(document.getElementById('subjectDistributionChart'), {
+function renderDistributionChart(distributionData) {
+    const ctx = document.getElementById('subjectDistributionChart').getContext('2d');
+    
+    if (window.distributionChart) {
+        window.distributionChart.destroy();
+    }
+
+    window.distributionChart = new Chart(ctx, {
         type: 'pie',
         data: {
-            labels: subjects.map(subject => subject.subject),
+            labels: distributionData.map(data => data.subject),
             datasets: [{
-                data: distributionData,
-                backgroundColor: ['#3182ce', '#38a169', '#dd6b20', '#805ad5']
+                data: distributionData.map(data => data.count),
+                backgroundColor: ['#3182ce', '#38a169', '#dd6b20', '#805ad5'],
+                borderColor: ['#1a4d8c', '#1f7a4a', '#b35318', '#5c3d9e'],
+                borderWidth: 1
             }]
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             plugins: {
-                legend: { position: 'right' },
-                title: { display: true, text: 'Task Distribution by Subject' },
-                tooltip: { enabled: true }
-            },
-            animation: { duration: 1000 }
+                legend: {
+                    position: 'right'
+                },
+                title: {
+                    display: true,
+                    text: 'Task Distribution by Subject',
+                    font: {
+                        size: 16
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const value = context.raw;
+                            const percentage = Math.round((value / total) * 100);
+                            return `${context.label}: ${value} tasks (${percentage}%)`;
+                        }
+                    }
+                }
+            }
         }
     });
+}
 
+function renderInsights() {
     const insightsContainer = document.getElementById('insights');
     insightsContainer.innerHTML = '';
 
@@ -648,7 +777,6 @@ function renderAnalytics() {
         insightsContainer.appendChild(card);
     });
 }
-
 function saveProgress() {
     const progressData = {
         schedule: schedule,
