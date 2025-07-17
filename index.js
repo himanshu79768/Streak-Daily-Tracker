@@ -608,12 +608,24 @@ function toggleDarkMode() {
     document.body.classList.toggle('dark-mode');
 
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    const button = document.getElementById('toggleModeBtn');
 
-    if (document.body.classList.contains('dark-mode')) {
-        metaThemeColor.setAttribute('content', '#212121');  // Dark mode color
-    } else {
-        metaThemeColor.setAttribute('content', '#F8F7F6');  // Light mode color
-    }
+    // Fade out the button
+    button.style.opacity = 0;
+
+    setTimeout(() => {
+        // Change text based on mode
+        if (document.body.classList.contains('dark-mode')) {
+            metaThemeColor.setAttribute('content', '#212121');  // Dark mode
+            button.textContent = 'Toggle Light Mode';
+        } else {
+            metaThemeColor.setAttribute('content', '#F8F7F6');  // Light mode
+            button.textContent = 'Toggle Dark Mode';
+        }
+
+        // Fade back in
+        button.style.opacity = 1;
+    }, 300); // Matches CSS transition
 
     saveProgress();
 }
