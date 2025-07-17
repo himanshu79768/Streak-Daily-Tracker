@@ -6,8 +6,8 @@
     "description": "StreakWise Analytics is a comprehensive productivity app that helps students study sessions with a Pomodoro timer, monitor progress with analytics, and stay motivated with achievements and goals.",
     "start_url": "/index.html",
     "display": "standalone",
-    "background_color": "#F7F7F7",
-    "theme_color": "#4285f4",
+    "background_color": "#F8F7F6",
+    "theme_color": "#F8F7F6",
     "icons": [
         {
             "src": "https://i.ibb.co/Z6fjBPwF/Untitled-design.png",
