@@ -64,7 +64,6 @@ function generateSchedule() {
             dailyTasks.push({
                 subject: subject.subject,
                 chapter: chapter,
-                hours: 2,
                 id: `${i}-${subject.subject}`,
                 completed: false,
                 priority: false,
