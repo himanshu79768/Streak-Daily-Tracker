@@ -121,12 +121,18 @@ function toggleDarkMode() {
     document.body.classList.toggle('dark-mode');
 
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    let newColor = document.body.classList.contains('dark-mode') ? '#212121' : '#F8F7F6';
 
-    if (document.body.classList.contains('dark-mode')) {
-        metaThemeColor.setAttribute('content', '#212121');  // Dark mode color
-    } else {
-        metaThemeColor.setAttribute('content', '#F8F7F6');  // Light mode color
-    }
+    // Update the meta tag content
+    metaThemeColor.setAttribute('content', newColor);
+
+    // Force the browser to reapply it
+    metaThemeColor.parentNode.removeChild(metaThemeColor);
+
+    const newMeta = document.createElement('meta');
+    newMeta.name = 'theme-color';
+    newMeta.content = newColor;
+    document.head.appendChild(newMeta);
 
     saveProgress();
 }
