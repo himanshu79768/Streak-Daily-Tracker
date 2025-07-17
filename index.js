@@ -120,7 +120,7 @@ function renderSchedule() {
     sortedSchedule.forEach((day, index) => {
         if (monthFilter) {
             const [filterYear, filterMonth] = monthFilter.split('-').map(Number);
-            if (day.date.getMonth() + 1 !== filterMonth || day.date.getFullYear() !== filterYear) return;
+            if (day.date.getFullYear() !== filterYear || day.date.getMonth() + 1 !== filterMonth) return;
         }
 
         const filteredTasks = day.tasks.filter(task =>
@@ -183,6 +183,7 @@ function renderSchedule() {
         container.appendChild(block);
     });
 }
+
 function formatTime(seconds) {
     const hours = Math.floor(seconds / 3600);
     const minutes = Math.floor((seconds % 3600) / 60);
