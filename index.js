@@ -102,9 +102,9 @@ function renderSchedule() {
     const statusFilter = document.getElementById('statusFilter').value;
     const today = new Date();
 
-    container.innerHTML = ''
+    container.innerHTML = '';
 
-   // Modified sorting: current and future dates first, then past dates at bottom
+    // Modified sorting: current and future dates first, then past dates at bottom
     const sortedSchedule = [...schedule].sort((a, b) => {
         const aIsPast = a.date < today.setHours(0, 0, 0, 0);
         const bIsPast = b.date < today.setHours(0, 0, 0, 0);
@@ -117,17 +117,16 @@ function renderSchedule() {
         return a.date - b.date;
     });
 
-
     sortedSchedule.forEach((day, index) => {
         if (monthFilter) {
             const [filterYear, filterMonth] = monthFilter.split('-').map(Number);
             // Fixed month comparison - JavaScript months are 0-indexed
-            if (day.date.getFullYear() !== filterYear || day.date.getMonth() + 1 !== filterMonth) {
+            if (day.date.getFullYear() !== filterYear || (day.date.getMonth() + 1) !== filterMonth) {
                 return;
             }
         }
 
-       const filteredTasks = day.tasks.filter(task =>
+        const filteredTasks = day.tasks.filter(task =>
             (task.subject.toLowerCase().includes(searchTerm) ||
              task.chapter.toLowerCase().includes(searchTerm)) &&
             (!subjectFilter || task.subject === subjectFilter) &&
@@ -146,7 +145,7 @@ function renderSchedule() {
         const block = document.createElement('div');
         block.className = `day-block ${completedTasks === totalTasks ? 'completed' : ''} ${isToday ? 'today' : ''} ${isPast ? 'past' : ''}`;
 
-         // Format date as "Day X - DD Mon YYYY" with "(Passed)" for past days in red
+        // Format date as "Day X - DD Mon YYYY" with "(Passed)" for past days in red
         const formattedDate = `Day ${day.day} - ${day.date.getDate()} ${day.date.toLocaleString('en-US', { month: 'short' })} ${day.date.getFullYear()}${isPast ? ' (Passed)' : ''}`;
         const dateStyle = isPast ? 'color: red;' : '';
 
@@ -174,7 +173,6 @@ function renderSchedule() {
             </div>
         `).join('');
 
-   
         block.innerHTML = `
             <div class="day-header">
                 <div class="day-title" style="${dateStyle}">${formattedDate}</div>
@@ -231,7 +229,10 @@ function renderCalendar() {
     schedule.forEach((day, index) => {
         if (monthFilter) {
             const [filterYear, filterMonth] = monthFilter.split('-').map(Number);
-            if (day.date.getMonth() !== filterMonth || day.date.getFullYear() !== filterYear) return;
+            // Fixed month comparison - JavaScript months are 0-indexed
+            if (day.date.getFullYear() !== filterYear || (day.date.getMonth() + 1) !== filterMonth) {
+                return;
+            }
         }
 
         const completedTasks = day.tasks.filter(task => task.completed).length;
