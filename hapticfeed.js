@@ -117,22 +117,4 @@ document.addEventListener('click', addHapticFeedback);
 document.addEventListener('touchstart', addHapticFeedback);
 
 
-function toggleDarkMode() {
-    document.body.classList.toggle('dark-mode');
 
-    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-    let newColor = document.body.classList.contains('dark-mode') ? '#212121' : '#F8F7F6';
-
-    // Update the meta tag content
-    metaThemeColor.setAttribute('content', newColor);
-
-    // Force the browser to reapply it
-    metaThemeColor.parentNode.removeChild(metaThemeColor);
-
-    const newMeta = document.createElement('meta');
-    newMeta.name = 'theme-color';
-    newMeta.content = newColor;
-    document.head.appendChild(newMeta);
-
-    saveProgress();
-}
