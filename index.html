@@ -160,11 +160,48 @@ transform: translateX(0%);
 
 
        .hamburger {
-        position: absolute;
-        top: 16px;
-        left: 8px;
-right: 3px;
-    }
+    position: absolute;
+    top: 16px;
+    left: 8px;
+    right: 3px;
+    width: 40px;  /* your custom width */
+    height: 30px; /* your custom height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 4px; /* your padding */
+}
+
+.hamburger input[type="checkbox"] {
+    display: none;
+}
+
+.hamburger span {
+    display: block;
+    height: 4px;
+    width: 100%;
+    background: #000; /* customize as needed */
+    border-radius: 2px;
+    transition: 0.4s;
+}
+
+/* Animations on toggle */
+.hamburger input[type="checkbox"]:checked ~ span:nth-of-type(1) {
+    transform-origin: bottom;
+    transform: rotateZ(45deg) translate(8px, 0px);
+}
+
+.hamburger input[type="checkbox"]:checked ~ span:nth-of-type(2) {
+    transform-origin: top;
+    transform: rotateZ(-45deg);
+}
+
+.hamburger input[type="checkbox"]:checked ~ span:nth-of-type(3) {
+    transform-origin: bottom;
+    width: 50%;
+    transform: translate(30px, -11px) rotateZ(45deg);
+                }
 
         .content {
             margin-left: 250px;
@@ -1118,7 +1155,12 @@ right: 3px;
             </div>
         </div>
          <div class="overlay" id="overlay"></div> 
-           <div class="hamburger" onclick="toggleSidebar()">☰</div>
+           <div class="hamburger">
+  <input type="checkbox" id="menu-toggle"/>
+  <span></span>
+  <span></span>
+  <span></span>
+           </div>
 
         <div class="content">
             <div class="header">
