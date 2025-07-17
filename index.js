@@ -31,6 +31,84 @@ let weeklyChart, subjectChart, distributionChart;
 let weeklyGoal = 50;
 let timers = {};
 
+function handleMobileLayout() {
+    if (window.innerWidth <= 768) {
+        // Get the header and search elements
+        const header = document.querySelector('.header');
+        const searchGroup = document.querySelector('.group');
+        const hamburger = document.querySelector('.hamburger');
+        
+        // Make them fixed
+        header.style.position = 'fixed';
+        header.style.top = '0';
+        header.style.left = '0';
+        header.style.right = '0';
+        header.style.zIndex = '100';
+        header.style.padding = '10px 15px';
+        header.style.backgroundColor = '#F8F7F6';
+        header.style.boxShadow = '0 2px 5px rgba(0,0,0,0.1)';
+        
+        // Adjust search group position
+        searchGroup.style.position = 'relative';
+        searchGroup.style.marginTop = '0';
+        searchGroup.style.width = 'calc(100% - 60px)'; // Account for hamburger menu
+        
+        // Adjust hamburger position
+        hamburger.style.position = 'fixed';
+        hamburger.style.top = '20px';
+        hamburger.style.left = '15px';
+        hamburger.style.zIndex = '101';
+        
+        // Add padding to content to account for fixed header
+        document.querySelector('.content').style.paddingTop = '80px';
+        
+        // Dark mode adjustments
+        if (document.body.classList.contains('dark-mode')) {
+            header.style.backgroundColor = '#212121';
+            header.style.boxShadow = '0 2px 5px rgba(0,0,0,0.3)';
+        }
+    } else {
+        // Reset styles for desktop
+        const header = document.querySelector('.header');
+        const searchGroup = document.querySelector('.group');
+        const hamburger = document.querySelector('.hamburger');
+        
+        header.style.position = '';
+        header.style.top = '';
+        header.style.left = '';
+        header.style.right = '';
+        header.style.zIndex = '';
+        header.style.padding = '';
+        header.style.backgroundColor = '';
+        header.style.boxShadow = '';
+        
+        searchGroup.style.position = '';
+        searchGroup.style.marginTop = '';
+        searchGroup.style.width = '';
+        
+        hamburger.style.position = '';
+        hamburger.style.top = '';
+        hamburger.style.left = '';
+        hamburger.style.zIndex = '';
+        
+        document.querySelector('.content').style.paddingTop = '';
+    }
+}
+
+// Add this to your existing event listeners
+window.addEventListener('resize', () => {
+    handleMobileLayout();
+    if (window.innerWidth > 768) {
+        document.getElementById('sidebar').classList.add('open');
+    } else if (!document.getElementById('sidebar').classList.contains('open')) {
+        document.getElementById('sidebar').classList.remove('open');
+    }
+});
+
+// Call it initially
+handleMobileLayout();
+
+
 function formatDate(date) {
     return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
@@ -747,6 +825,19 @@ function resetProgress() {
 
 function toggleDarkMode() {
     document.body.classList.toggle('dark-mode');
+    
+    // Update header background in dark mode for mobile
+    if (window.innerWidth <= 768) {
+        const header = document.querySelector('.header');
+        if (document.body.classList.contains('dark-mode')) {
+            header.style.backgroundColor = '#212121';
+            header.style.boxShadow = '0 2px 5px rgba(0,0,0,0.3)';
+        } else {
+            header.style.backgroundColor = '#F8F7F6';
+            header.style.boxShadow = '0 2px 5px rgba(0,0,0,0.1)';
+        }
+    }
+    
     saveProgress();
 }
 
