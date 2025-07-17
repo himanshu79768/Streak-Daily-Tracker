@@ -168,8 +168,10 @@ function renderSchedule() {
     sortedSchedule.forEach((day, index) => {
         if (monthFilter) {
             const [filterYear, filterMonth] = monthFilter.split('-').map(Number);
-            // Fixed month comparison - JavaScript months are 0-indexed, filterMonth is 1-indexed
-            if (day.date.getFullYear() !== filterYear || day.date.getMonth() !== filterMonth - 1) return;
+            // Fixed month comparison - JavaScript months are 0-indexed
+            if (day.date.getFullYear() !== filterYear || (day.date.getMonth() + 1) !== filterMonth) {
+                return;
+            }
         }
 
         const filteredTasks = day.tasks.filter(task =>
@@ -232,7 +234,6 @@ function renderSchedule() {
         container.appendChild(block);
     });
 }
-
 function formatTime(seconds) {
     const hours = Math.floor(seconds / 3600);
     const minutes = Math.floor((seconds % 3600) / 60);
@@ -266,7 +267,6 @@ function toggleSidebar() {
     const overlay = document.querySelector('#overlay');
         overlay.classList.toggle('active');
 }
-
 function renderCalendar() {
     const calendar = document.getElementById('calendar');
     calendar.innerHTML = '';
@@ -275,8 +275,10 @@ function renderCalendar() {
     schedule.forEach((day, index) => {
         if (monthFilter) {
             const [filterYear, filterMonth] = monthFilter.split('-').map(Number);
-            // Fixed month comparison - JavaScript months are 0-indexed, filterMonth is 1-indexed
-            if (day.date.getFullYear() !== filterYear || day.date.getMonth() !== filterMonth - 1) return;
+            // Fixed month comparison - JavaScript months are 0-indexed
+            if (day.date.getFullYear() !== filterYear || (day.date.getMonth() + 1) !== filterMonth) {
+                return;
+            }
         }
 
         const completedTasks = day.tasks.filter(task => task.completed).length;
