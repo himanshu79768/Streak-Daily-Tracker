@@ -608,7 +608,8 @@ function toggleDarkMode() {
     document.body.classList.toggle('dark-mode');
 
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-    const button = document.querySelector('.sidebar-btn');
+    const buttons = document.querySelectorAll('.sidebar-btn');
+    const button = buttons[4];  // 5th button
 
     button.style.opacity = 0;
 
