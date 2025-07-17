@@ -158,15 +158,68 @@ transform: translateX(0%);
             color: #f7f7f7;
         }
 
-        .hamburger {
-            display: none;
-            font-size: 24px;
-            cursor: pointer;
-            position: fixed;
-            top: 16px;
-            left: 16px;
-            z-index: 1100;
-        }
+       .hamburger {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    width: 40px;
+    height: 30px;
+    cursor: pointer;
+    z-index: 1100;
+    display: block;
+    background: transparent;
+}
+
+.hamburger input {
+    display: none;
+}
+
+.hamburger span {
+    display: block;
+    position: absolute;
+    height: 4px;
+    width: 100%;
+    background: black;
+    border-radius: 9px;
+    opacity: 1;
+    left: 0;
+    transform: rotate(0deg);
+    transition: 0.25s ease-in-out;
+}
+
+.hamburger span:nth-of-type(1) {
+    top: 0px;
+    transform-origin: left center;
+}
+
+.hamburger span:nth-of-type(2) {
+    top: 50%;
+    transform: translateY(-50%);
+    transform-origin: left center;
+}
+
+.hamburger span:nth-of-type(3) {
+    top: 100%;
+    transform: translateY(-100%);
+    transform-origin: left center;
+}
+
+.hamburger input:checked ~ span:nth-of-type(1) {
+    transform: rotate(45deg);
+    top: 0px;
+    left: 5px;
+}
+
+.hamburger input:checked ~ span:nth-of-type(2) {
+    width: 0%;
+    opacity: 0;
+}
+
+.hamburger input:checked ~ span:nth-of-type(3) {
+    transform: rotate(-45deg);
+    top: 28px;
+    left: 5px;
+}
 
         .content {
             margin-left: 250px;
@@ -749,90 +802,19 @@ transform: translateX(0%);
             border-left: 4px solid #e53e3e;
         }
 .task-checkbox {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 20px;
-    height: 20px;
-    border: 2px solid #ccc;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #3182ce;
+            border-radius: 4px;
+            cursor: pointer;
     border-radius: 2px;
-    background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
-    cursor: pointer;
-    position: relative;
-    transition: all 0.3s ease;
-    display: inline-block;
-}
+        }
 
-/* Checkmark */
-.task-checkbox::after {
-    content: "";
-    position: absolute;
-    left: 5px;
-    top: 2px;
-    width: 10px;
-    height: 10px;
-    border: solid white;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg) scale(0);
-    opacity: 0;
-    transition: all 0.2s ease;
-}
+        .task-checkbox:checked {
+            background: #3182ce;
+            border-color: #3182ce;
+        }
 
-/* Checked State */
-.task-checkbox:checked {
-    background: linear-gradient(135deg, #34c759 0%, #2db54d 100%);
-    border-color: #2db54d;
-    overflow: hidden;
-}
-
-.task-checkbox:checked::after {
-    transform: rotate(45deg) scale(1);
-    opacity: 1;
-}
-
-/* Hover effect */
-.task-checkbox:hover {
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    transform: scale(1.05);
-}
-
-/* Focus ring */
-.task-checkbox:focus {
-    outline: 2px solid #34c759;
-    outline-offset: 2px;
-    transition: outline 0.1s ease-in-out;
-}
-
-/* Shine animation on check */
-.task-checkbox:checked::before {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 18px;
-    height: 90px;
-    background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.8) 50%,
-        rgba(255, 255, 255, 0) 100%
-    );
-    transform: rotate(45deg);
-    animation: shine 0.6s ease-in-out infinite;
-    z-index: 1;
-    pointer-events: none;
-}
-
-@keyframes shine {
-    0% {
-        left: -100%;
-    }
-    40% {
-        left: 100%;
-    }
-    100% {
-        left: 100%;
-    }
-}
 
         .task-text {
             flex: 1;
@@ -1161,7 +1143,13 @@ transform: translateX(0%);
             </div>
         </div>
          <div class="overlay" id="overlay"></div> 
-        <div class="hamburger" onclick="toggleSidebar()">☰</div>
+        <div class="hamburger" onclick="toggleSidebar()">
+    <input type="checkbox" id="burger-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
         <div class="content">
             <div class="header">
                  <div class="group">
