@@ -526,22 +526,18 @@ function calculateWeeklyProgress() {
         const weekEnd = Math.min(weekStart + 7, schedule.length);
         let weekCompleted = 0;
         let weekTotal = 0;
-        let weekTimeSpent = 0;
 
         for (let day = weekStart; day < weekEnd; day++) {
             if (schedule[day]) {
                 const dayTasks = schedule[day].tasks;
                 weekTotal += dayTasks.length;
                 weekCompleted += dayTasks.filter(task => task.completed).length;
-                weekTimeSpent += dayTasks.reduce((sum, task) => sum + task.timeSpent, 0);
             }
         }
 
         weeklyData.push({
             week: week + 1,
             progress: weekTotal > 0 ? (weekCompleted / weekTotal) * 100 : 0,
-            timeSpent: weekTimeSpent,
-            efficiency: weekCompleted > 0 ? (weekTimeSpent / (weekCompleted * 3600)).toFixed(2) : 0, // hours per task
             isCurrent: today >= new Date(startDate.getTime() + week * 7 * 24 * 60 * 60 * 1000) && 
                       today < new Date(startDate.getTime() + (week + 1) * 7 * 24 * 60 * 60 * 1000)
         });
@@ -566,17 +562,7 @@ function renderWeeklyChart(weeklyData) {
                         data.isCurrent ? 'rgba(231, 76, 60, 0.7)' : 'rgba(52, 152, 219, 0.7)'),
                     borderColor: weeklyData.map(data => 
                         data.isCurrent ? 'rgba(231, 76, 60, 1)' : 'rgba(52, 152, 219, 1)'),
-                    borderWidth: 1,
-                    yAxisID: 'y'
-                },
-                {
-                    label: 'Time Spent (hours)',
-                    data: weeklyData.map(data => data.timeSpent / 3600),
-                    backgroundColor: 'rgba(46, 204, 113, 0.2)',
-                    borderColor: 'rgba(46, 204, 113, 1)',
-                    borderWidth: 1,
-                    type: 'line',
-                    yAxisID: 'y1'
+                    borderWidth: 1
                 }
             ]
         },
@@ -590,22 +576,13 @@ function renderWeeklyChart(weeklyData) {
                 },
                 title: { 
                     display: true, 
-                    text: 'Weekly Progress & Time Investment',
+                    text: 'Weekly Progress',
                     font: { size: 16 }
                 },
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            const data = weeklyData[context.dataIndex];
-                            if (context.datasetIndex === 0) {
-                                return `${context.parsed.y.toFixed(1)}% completion`;
-                            } else {
-                                return `${context.parsed.y.toFixed(1)} hours spent`;
-                            }
-                        },
-                        afterLabel: function(context) {
-                            const data = weeklyData[context.dataIndex];
-                            return `Efficiency: ${data.efficiency} hours per task`;
+                            return `${context.parsed.y.toFixed(1)}% completion`;
                         }
                     }
                 }
@@ -623,18 +600,6 @@ function renderWeeklyChart(weeklyData) {
                         callback: function(value) {
                             return value + '%';
                         }
-                    }
-                },
-                y1: {
-                    beginAtZero: true,
-                    position: 'right',
-                    title: { 
-                        display: true, 
-                        text: 'Time Spent (hours)',
-                        font: { weight: 'bold' }
-                    },
-                    grid: {
-                        drawOnChartArea: false
                     }
                 },
                 x: {
@@ -656,9 +621,6 @@ function calculateSubjectProgress() {
         );
         const completedSubjectTasks = subjectTasks.filter(task => task.completed).length;
         const totalSubjectTasks = subjectTasks.length;
-        const avgTimePerTask = completedSubjectTasks > 0 ? 
-            subjectTasks.filter(t => t.completed).reduce((sum, task) => sum + task.timeSpent, 0) / 
-            (completedSubjectTasks * 3600) : 0; // in hours
         
         // Calculate chapter-wise progress
         const chapterProgress = subject.chapters.map(chapter => {
@@ -667,10 +629,7 @@ function calculateSubjectProgress() {
             const total = chapterTasks.length;
             return {
                 chapter,
-                progress: total > 0 ? (completed / total) * 100 : 0,
-                avgTime: completed > 0 ? 
-                    chapterTasks.filter(t => t.completed).reduce((sum, task) => sum + task.timeSpent, 0) / 
-                    (completed * 3600) : 0
+                progress: total > 0 ? (completed / total) * 100 : 0
             };
         });
 
@@ -679,7 +638,6 @@ function calculateSubjectProgress() {
             progress: totalSubjectTasks > 0 ? (completedSubjectTasks / totalSubjectTasks) * 100 : 0,
             completed: completedSubjectTasks,
             total: totalSubjectTasks,
-            avgTimePerTask: avgTimePerTask,
             chapterProgress: chapterProgress
         };
     });
@@ -703,17 +661,7 @@ function renderSubjectChart(subjectData) {
                     data: subjectData.map(data => data.progress),
                     backgroundColor: 'rgba(52, 152, 219, 0.7)',
                     borderColor: 'rgba(52, 152, 219, 1)',
-                    borderWidth: 1,
-                    yAxisID: 'y'
-                },
-                {
-                    label: 'Avg Time per Task (hours)',
-                    data: subjectData.map(data => data.avgTimePerTask),
-                    backgroundColor: 'rgba(46, 204, 113, 0.7)',
-                    borderColor: 'rgba(46, 204, 113, 1)',
-                    borderWidth: 1,
-                    type: 'line',
-                    yAxisID: 'y1'
+                    borderWidth: 1
                 }
             ]
         },
@@ -727,24 +675,20 @@ function renderSubjectChart(subjectData) {
                 },
                 title: { 
                     display: true, 
-                    text: 'Subject-wise Progress & Time Investment',
+                    text: 'Subject-wise Progress',
                     font: { size: 16 }
                 },
                 tooltip: {
                     callbacks: {
                         label: function(context) {
                             const data = subjectData[context.dataIndex];
-                            if (context.datasetIndex === 0) {
-                                return `${data.subject}: ${data.completed}/${data.total} tasks (${context.parsed.y.toFixed(1)}%)`;
-                            } else {
-                                return `Avg time: ${context.parsed.y.toFixed(2)} hours per task`;
-                            }
+                            return `${data.subject}: ${data.completed}/${data.total} tasks (${context.parsed.y.toFixed(1)}%)`;
                         },
                         afterLabel: function(context) {
                             const data = subjectData[context.dataIndex];
                             let chapterInfo = 'Chapter Progress:\n';
                             data.chapterProgress.forEach(chapter => {
-                                chapterInfo += `${chapter.chapter}: ${chapter.progress.toFixed(1)}% (${chapter.avgTime.toFixed(2)}h avg)\n`;
+                                chapterInfo += `${chapter.chapter}: ${chapter.progress.toFixed(1)}%\n`;
                             });
                             return chapterInfo;
                         }
@@ -764,18 +708,6 @@ function renderSubjectChart(subjectData) {
                         callback: function(value) {
                             return value + '%';
                         }
-                    }
-                },
-                y1: {
-                    beginAtZero: true,
-                    position: 'right',
-                    title: { 
-                        display: true, 
-                        text: 'Avg Time per Task (hours)',
-                        font: { weight: 'bold' }
-                    },
-                    grid: {
-                        drawOnChartArea: false
                     }
                 },
                 x: {
@@ -799,13 +731,12 @@ function calculateSubjectDistribution() {
             subject: subject.subject,
             totalTasks: tasks.length,
             completedTasks: tasks.filter(task => task.completed).length,
-            timeSpent: tasks.reduce((sum, task) => sum + task.timeSpent, 0) / 3600, // in hours
             priorityTasks: tasks.filter(task => task.priority).length
         };
     });
 
-    // Sort by time spent (descending)
-    subjectTasks.sort((a, b) => b.timeSpent - a.timeSpent);
+    // Sort by total tasks (descending)
+    subjectTasks.sort((a, b) => b.totalTasks - a.totalTasks);
 
     return subjectTasks;
 }
@@ -836,24 +767,6 @@ function renderDistributionChart(distributionData) {
                         'rgba(241, 196, 15, 1)'
                     ],
                     borderWidth: 1
-                },
-                {
-                    label: 'Time Spent (hours)',
-                    data: distributionData.map(data => data.timeSpent),
-                    backgroundColor: [
-                        'rgba(52, 152, 219, 0.5)',
-                        'rgba(155, 89, 182, 0.5)',
-                        'rgba(46, 204, 113, 0.5)',
-                        'rgba(241, 196, 15, 0.5)'
-                    ],
-                    borderColor: [
-                        'rgba(52, 152, 219, 1)',
-                        'rgba(155, 89, 182, 1)',
-                        'rgba(46, 204, 113, 1)',
-                        'rgba(241, 196, 15, 1)'
-                    ],
-                    borderWidth: 1,
-                    hidden: true
                 }
             ]
         },
@@ -871,7 +784,7 @@ function renderDistributionChart(distributionData) {
                 },
                 title: { 
                     display: true, 
-                    text: 'Task Distribution & Time Allocation',
+                    text: 'Task Distribution',
                     font: { size: 16 }
                 },
                 tooltip: {
@@ -882,15 +795,11 @@ function renderDistributionChart(distributionData) {
                             const value = context.raw;
                             const percentage = Math.round((value / total) * 100);
                             
-                            if (context.datasetIndex === 0) {
-                                return [
-                                    `${context.label}: ${value} tasks (${percentage}%)`,
-                                    `Completed: ${data.completedTasks} (${Math.round((data.completedTasks/value)*100)}%)`,
-                                    `Priority: ${data.priorityTasks}`
-                                ];
-                            } else {
-                                return `${context.label}: ${value} hours spent`;
-                            }
+                            return [
+                                `${context.label}: ${value} tasks (${percentage}%)`,
+                                `Completed: ${data.completedTasks} (${Math.round((data.completedTasks/value)*100)}%)`,
+                                `Priority: ${data.priorityTasks}`
+                            ];
                         }
                     }
                 }
@@ -908,23 +817,16 @@ function renderInsights() {
     const completedTasks = schedule.flatMap(day => day.tasks).filter(task => task.completed).length;
     const completionRate = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
     
-    // Time statistics
-    const totalTimeSpent = schedule.flatMap(day => day.tasks)
-        .reduce((sum, task) => sum + task.timeSpent, 0) / 3600; // in hours
-    const avgCompletionTime = completedTasks > 0 ? 
-        (totalTimeSpent / completedTasks).toFixed(2) : 0;
-    
     // Subject difficulty analysis
-    const subjectDifficulty = calculateSubjectProgress()
+    const subjectProgress = calculateSubjectProgress()
         .map(subject => ({
             subject: subject.subject,
-            difficulty: subject.avgTimePerTask,
-            completion: subject.progress
+            progress: subject.progress
         }))
-        .sort((a, b) => b.difficulty - a.difficulty);
+        .sort((a, b) => b.progress - a.progress);
     
-    const mostDifficultSubject = subjectDifficulty[0];
-    const easiestSubject = subjectDifficulty[subjectDifficulty.length - 1];
+    const bestSubject = subjectProgress[0];
+    const weakestSubject = subjectProgress[subjectProgress.length - 1];
     
     // Weekly performance
     const weeklyData = calculateWeeklyProgress();
@@ -944,39 +846,39 @@ function renderInsights() {
             icon: '📊'
         },
         { 
-            label: 'Total Time Invested', 
-            value: `${totalTimeSpent.toFixed(1)} hours (${(totalTimeSpent/24).toFixed(1)} days)`,
-            icon: '⏱️'
+            label: 'Best Performing Subject', 
+            value: `${bestSubject.subject} (${bestSubject.progress.toFixed(1)}%)`,
+            icon: '🏆'
         },
         { 
-            label: 'Average Time per Task', 
-            value: `${avgCompletionTime} hours`,
-            icon: '⏳'
-        },
-        { 
-            label: 'Most Challenging Subject', 
-            value: `${mostDifficultSubject.subject} (${mostDifficultSubject.difficulty.toFixed(2)}h/task)`,
-            icon: '🔥'
+            label: 'Subject Needing Attention', 
+            value: `${weakestSubject.subject} (${weakestSubject.progress.toFixed(1)}%)`,
+            icon: '⚠️'
         },
         { 
             label: 'Best Performing Week', 
             value: `Week ${bestWeek.week}: ${bestWeek.progress.toFixed(1)}% completion`,
-            icon: '🏆'
+            icon: '🔥'
         },
         { 
             label: 'Current Week Status', 
-            value: `${currentWeek.progress.toFixed(1)}% complete, ${currentWeek.timeSpent/3600}h spent`,
+            value: `${currentWeek.progress.toFixed(1)}% complete`,
             icon: '📅'
         },
         { 
             label: 'Priority Tasks', 
             value: `${priorityTasks} (${((priorityTasks/totalTasks)*100).toFixed(1)}%)`,
-            icon: '⚠️'
+            icon: '⭐'
         },
         { 
             label: 'Tasks with Notes', 
             value: `${tasksWithNotes} (${((tasksWithNotes/totalTasks)*100).toFixed(1)}%)`,
             icon: '📝'
+        },
+        { 
+            label: 'Reminders Set', 
+            value: `${remindersSet} (${((remindersSet/totalTasks)*100).toFixed(1)}%)`,
+            icon: '⏰'
         }
     ];
 
