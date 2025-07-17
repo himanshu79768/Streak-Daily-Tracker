@@ -142,8 +142,9 @@ function renderSchedule() {
         const block = document.createElement('div');
         block.className = `day-block ${completedTasks === totalTasks ? 'completed' : ''} ${isToday ? 'today' : ''} ${isPast ? 'past' : ''}`;
 
-        // Format the date as requested (e.g., "17 July 2025 - day 2")
-        const formattedDate = `${day.date.getDate()} ${day.date.toLocaleString('en-US', { month: 'long' })} ${day.date.getFullYear()} - day ${day.day}${isPast ? ' (passed days)' : ''}`;
+        // Format date as "Day X - DD Mon YYYY" with "(Passed)" for past days in red
+        const formattedDate = `Day ${day.day} - ${day.date.getDate()} ${day.date.toLocaleString('en-US', { month: 'short' })} ${day.date.getFullYear()}${isPast ? ' (Passed)' : ''}`;
+        const dateStyle = isPast ? 'color: red;' : '';
 
         const tasksHTML = filteredTasks.map(task => `
             <div class="task-item ${task.completed ? 'completed' : ''} ${task.priority ? 'priority' : ''} ${task.reminder ? 'reminder' : ''}">
@@ -171,7 +172,7 @@ function renderSchedule() {
 
         block.innerHTML = `
             <div class="day-header">
-                <div class="day-title">${formattedDate}</div>
+                <div class="day-title" style="${dateStyle}">${formattedDate}</div>
                 <div class="day-progress">${dayProgress}% Complete</div>
             </div>
             <div class="task-list">
