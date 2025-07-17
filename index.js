@@ -27,10 +27,8 @@ const subjects = [
 
 let schedule = [];
 let currentView = 'list';
-let weeklyChart, subjectChart, distributionChart;
+let weeklyChart;
 let weeklyGoal = 50;
-let timers = {};
-
 
 function formatDate(date) {
     return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -70,9 +68,7 @@ function generateSchedule() {
                 id: `${i}-${subject.subject}`,
                 completed: false,
                 priority: false,
-                reminder: false,
-                notes: '',
-                timeSpent: 0
+                notes: ''
             });
         });
 
@@ -150,23 +146,16 @@ function renderSchedule() {
         const dateStyle = isPast ? 'color: red;' : '';
 
         const tasksHTML = filteredTasks.map(task => `
-            <div class="task-item ${task.completed ? 'completed' : ''} ${task.priority ? 'priority' : ''} ${task.reminder ? 'reminder' : ''}">
+            <div class="task-item ${task.completed ? 'completed' : ''} ${task.priority ? 'priority' : ''}">
                 <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} 
                        onchange="toggleTask('${task.id}')" id="${task.id}">
                 <div class="task-text">
                     <strong>${task.subject}</strong>: ${task.chapter} (${task.hours}h)
                     ${task.priority ? '<span style="color: #e53e3e; margin-left: 8px;">★ Priority</span>' : ''}
-                    <div style="font-size: 0.75rem; color: #718096;">Time Spent: ${formatTime(task.timeSpent)}</div>
                 </div>
                 <div>
                     <button class="priority-toggle" onclick="togglePriority('${task.id}')">
                         ${task.priority ? 'Remove Priority' : 'Mark Priority'}
-                    </button>
-                    <button class="reminder-toggle" onclick="toggleReminder('${task.id}')">
-                        ${task.reminder ? 'Remove Reminder' : 'Set Reminder'}
-                    </button>
-                    <button class="timer-btn" onclick="toggleTimer('${task.id}')">
-                        ${timers[task.id] ? 'Stop Timer' : 'Start Timer'}
                     </button>
                 </div>
                 <textarea class="task-note" placeholder="Add notes..." onchange="updateTaskNote('${task.id}', this.value)">${task.notes}</textarea>
@@ -185,34 +174,6 @@ function renderSchedule() {
 
         container.appendChild(block);
     });
-}
-
-function formatTime(seconds) {
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    return `${hours}h ${minutes}m`;
-}
-
-function toggleTimer(taskId) {
-    if (timers[taskId]) {
-        clearInterval(timers[taskId]);
-        delete timers[taskId];
-    } else {
-        timers[taskId] = setInterval(() => {
-            const [dayIndex, subject] = taskId.split('-');
-            const day = schedule[parseInt(dayIndex)];
-            const task = day.tasks.find(t => t.subject === subject);
-            if (task) {
-                task.timeSpent += 1;
-                saveProgress();
-                renderSchedule();
-                if (currentView === 'analytics') {
-                    renderAnalytics();
-                }
-            }
-        }, 1000);
-    }
-    renderSchedule();
 }
 
 function toggleSidebar() {
@@ -305,18 +266,6 @@ function togglePriority(taskId) {
 
     if (task) {
         task.priority = !task.priority;
-        saveProgress();
-        renderSchedule();
-    }
-}
-
-function toggleReminder(taskId) {
-    const [dayIndex, subject] = taskId.split('-');
-    const day = schedule[parseInt(dayIndex)];
-    const task = day.tasks.find(t => t.subject === subject);
-
-    if (task) {
-        task.reminder = !task.reminder;
         saveProgress();
         renderSchedule();
     }
@@ -421,7 +370,6 @@ function renderSubjectProgress() {
         container.appendChild(card);
     });
 }
-
 
 function renderMilestones() {
     const container = document.getElementById('milestones');
@@ -551,92 +499,11 @@ function renderAnalytics() {
         }
     });
 
-    const subjectData = subjects.map(subject => {
-        const subjectTasks = schedule.flatMap(day =>
-            day.tasks.filter(task => task.subject === subject.subject)
-        );
-        const completedSubjectTasks = subjectTasks.filter(task => task.completed).length;
-        const totalSubjectTasks = subjectTasks.length;
-        return {
-            subject: subject.subject,
-            progress: totalSubjectTasks > 0 ? (completedSubjectTasks / totalSubjectTasks) * 100 : 0
-        };
-    });
-
-    if (subjectChart) subjectChart.destroy();
-    subjectChart = new Chart(document.getElementById('subjectProgressChart'), {
-        type: 'bar',
-        data: {
-            labels: subjectData.map(data => data.subject),
-            datasets: [{
-                label: 'Subject Progress',
-                data: subjectData.map(data => data.progress),
-                backgroundColor: ['#3182ce', '#38a169', '#dd6b20', '#805ad5']
-            }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: { beginAtZero: true, max: 100, title: { display: true, text: 'Progress (%)' } },
-                x: { title: { display: true, text: 'Subjects' } }
-            },
-            plugins: {
-                legend: { display: false },
-                title: { display: true, text: 'Subject-wise Progress' },
-                tooltip: { enabled: true }
-            },
-            animation: { duration: 1000 }
-        }
-    });
-
-    const distributionData = subjects.map(subject => {
-        const subjectTasks = schedule.flatMap(day =>
-            day.tasks.filter(task => task.subject === subject.subject)
-        );
-        return subjectTasks.length;
-    });
-
-    if (distributionChart) distributionChart.destroy();
-    distributionChart = new Chart(document.getElementById('subjectDistributionChart'), {
-        type: 'pie',
-        data: {
-            labels: subjects.map(subject => subject.subject),
-            datasets: [{
-                data: distributionData,
-                backgroundColor: ['#3182ce', '#38a169', '#dd6b20', '#805ad5']
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: { position: 'right' },
-                title: { display: true, text: 'Task Distribution by Subject' },
-                tooltip: { enabled: true }
-            },
-            animation: { duration: 1000 }
-        }
-    });
-
     const insightsContainer = document.getElementById('insights');
     insightsContainer.innerHTML = '';
 
-    const avgCompletionTime = schedule.flatMap(day => day.tasks)
-        .filter(task => task.completed && task.timeSpent > 0)
-        .reduce((sum, task) => sum + task.timeSpent, 0) /
-        schedule.flatMap(day => day.tasks).filter(task => task.completed).length || 0;
-
-    const subjectDifficulty = subjects.map(subject => {
-        const subjectTasks = schedule.flatMap(day => day.tasks.filter(task => task.subject === subject.subject));
-        const avgTime = subjectTasks.filter(task => task.completed).reduce((sum, task) => sum + task.timeSpent, 0) /
-            subjectTasks.filter(task => task.completed).length || 0;
-        return { subject: subject.subject, avgTime };
-    });
-
     const insights = [
-        { label: 'Average Completion Time', value: formatTime(avgCompletionTime) },
-        { label: 'Most Time-Intensive Subject', value: subjectDifficulty.reduce((max, curr) => curr.avgTime > max.avgTime ? curr : max, { avgTime: 0 }).subject || 'N/A' },
-        { label: 'Tasks with Notes', value: schedule.flatMap(day => day.tasks).filter(task => task.notes).length },
-        { label: 'Reminders Set', value: schedule.flatMap(day => day.tasks).filter(task => task.reminder).length }
+        { label: 'Tasks with Notes', value: schedule.flatMap(day => day.tasks).filter(task => task.notes).length }
     ];
 
     insights.forEach(insight => {
@@ -671,9 +538,7 @@ function loadProgress() {
                             if (schedule[index].tasks[taskIndex]) {
                                 schedule[index].tasks[taskIndex].completed = savedTask.completed || false;
                                 schedule[index].tasks[taskIndex].priority = savedTask.priority || false;
-                                schedule[index].tasks[taskIndex].reminder = savedTask.reminder || false;
                                 schedule[index].tasks[taskIndex].notes = savedTask.notes || '';
-                                schedule[index].tasks[taskIndex].timeSpent = savedTask.timeSpent || 0;
                             }
                         });
                     }
@@ -702,9 +567,7 @@ onValue(ref(database, 'users/himanshu/progress'), (snapshot) => {
                         if (schedule[index].tasks[taskIndex]) {
                             schedule[index].tasks[taskIndex].completed = savedTask.completed || false;
                             schedule[index].tasks[taskIndex].priority = savedTask.priority || false;
-                            schedule[index].tasks[taskIndex].reminder = savedTask.reminder || false;
                             schedule[index].tasks[taskIndex].notes = savedTask.notes || '';
-                            schedule[index].tasks[taskIndex].timeSpent = savedTask.timeSpent || 0;
                         }
                     });
                 }
@@ -727,15 +590,11 @@ function resetProgress() {
         day.tasks.forEach(task => {
             task.completed = false;
             task.priority = false;
-            task.reminder = false;
             task.notes = '';
-            task.timeSpent = 0;
         });
     });
     weeklyGoal = 50;
     document.getElementById('weeklyGoal').value = weeklyGoal;
-    Object.keys(timers).forEach(taskId => clearInterval(timers[taskId]));
-    timers = {};
     saveProgress();
     renderSchedule();
     updateProgress();
@@ -905,10 +764,10 @@ function exportToPDF() {
 }
 
 function exportToCSV() {
-    let csvContent = 'Date,Day,Subject,Chapter,Hours,Status,Priority,Reminder,Notes,TimeSpent\n';
+    let csvContent = 'Date,Day,Subject,Chapter,Hours,Status,Priority,Notes\n';
     schedule.forEach(day => {
         day.tasks.forEach(task => {
-            csvContent += `"${day.formattedDate}",${day.day},"${task.subject}","${task.chapter}",${task.hours},${task.completed ? 'Completed' : 'Pending'},${task.priority ? 'High' : 'Normal'},${task.reminder ? 'Yes' : 'No'},"${task.notes.replace(/"/g, '""')}",${formatTime(task.timeSpent)}\n`;
+            csvContent += `"${day.formattedDate}",${day.day},"${task.subject}","${task.chapter}",${task.hours},${task.completed ? 'Completed' : 'Pending'},${task.priority ? 'High' : 'Normal'},"${task.notes.replace(/"/g, '""')}"\n`;
         });
     });
 
@@ -956,7 +815,6 @@ window.toggleSidebar = toggleSidebar;
 window.switchView = switchView;
 window.toggleTask = toggleTask;
 window.togglePriority = togglePriority;
-window.toggleReminder = toggleReminder;
 window.updateTaskNote = updateTaskNote;
 window.toggleDarkMode = toggleDarkMode;
 window.openGoalModal = openGoalModal;
