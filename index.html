@@ -749,18 +749,91 @@ transform: translateX(0%);
             border-left: 4px solid #e53e3e;
         }
 
-        .task-checkbox {
-            width: 18px;
-            height: 18px;
-            border: 2px solid #3182ce;
-            border-radius: 4px;
-            cursor: pointer;
-        }
+      .task-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
 
-        .task-checkbox:checked {
-            background: #3182ce;
-            border-color: #3182ce;
-        }
+/* Checkmark */
+.task-checkbox::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 3px;
+    width: 8px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+/* Checked State */
+.task-checkbox:checked {
+    background: linear-gradient(135deg, #34c759 0%, #2db54d 100%);
+    border-color: #2db54d;
+    overflow: hidden;
+}
+
+.task-checkbox:checked::after {
+    transform: rotate(45deg) scale(1);
+    opacity: 1;
+}
+
+/* Hover effect */
+.task-checkbox:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transform: scale(1.05);
+}
+
+/* Focus ring */
+.task-checkbox:focus {
+    outline: 2px solid #34c759;
+    outline-offset: 2px;
+    transition: outline 0.1s ease-in-out;
+}
+
+/* Shine animation on check */
+.task-checkbox:checked::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 20px;
+    height: 100px;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.8) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(45deg);
+    animation: shine 0.6s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+    40% {
+        left: 100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
 
         .task-text {
             flex: 1;
