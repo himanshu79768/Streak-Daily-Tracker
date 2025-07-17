@@ -663,39 +663,69 @@ transform: translateX(0%);
             background: #1e1e1e;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
+.day-block {
+    background: #f7fafc;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-left: 4px solid #3182ce;
+    transition: box-shadow 0.2s ease, opacity 0.2s ease;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
 
-        .day-block {
-            background: #f7fafc;
-            border-radius: 8px;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-left: 4px solid #3182ce;
-            transition: box-shadow 0.2s ease;
-            opacity: 0;
-            animation: fadeIn 0.5s ease forwards;
-        }
+.dark-mode .day-block {
+    background: #414040;
+}
 
-        .dark-mode .day-block {
-            background: #171717;
-        }
+.day-block.today {
+    border-left: 4px solid #38a169;
+}
 
-        .day-block.today {
-            border-left: 4px solid #38a169;
-        }
+.day-block:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
 
-        .day-block:hover {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
+.day-block.completed {
+    border-left-color: #38a169;
+    background: #f0fff4;
+}
 
-        .day-block.completed {
-            border-left-color: #38a169;
-            background: #f0fff4;
-        }
+.dark-mode .day-block.completed {
+    background: #276749;
+}
 
-        .dark-mode .day-block.completed {
-            background: #276749;
-        }
+.day-block.past {
+    border-left: 4px solid #e53e3e; /* Red border to match red font of past date label */
+    background: #fff1f0; /* Light red background for distinction */
+    opacity: 0.85; /* Slightly faded to indicate past */
+    transition: opacity 0.2s ease;
+}
 
+.dark-mode .day-block.past {
+    background: #4a2c2a; /* Darker red-toned background for dark mode */
+    border-left: 4px solid #f56565; /* Lighter red for visibility in dark mode */
+}
+
+.day-block.past:hover {
+    opacity: 1; /* Full opacity on hover for better interaction */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.day-block.past .task-list .task-item {
+    background: #fefcbf; /* Light yellow to indicate completed tasks */
+    border-left: 2px solid #38a169; /* Green border to indicate completion */
+}
+
+.dark-mode .day-block.past .task-list .task-item {
+    background: #3c4b34; /* Darker green-yellow for dark mode */
+    border-left: 2px solid #68d391;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
         .day-header {
             display: flex;
             justify-content: space-between;
