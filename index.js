@@ -190,45 +190,37 @@ const tasksHTML = filteredTasks.map(task => `
     });
 }
 
-// Mobile swipe detection (only for screens <= 768px)
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.toggle('open');
+    document.body.classList.toggle('modal-open');
+    document.getElementById('overlay').classList.toggle('active');
+}
+
+// Optimized swipe handlers
 let touchStartX = 0;
 let touchEndX = 0;
-const swipeThreshold = 50; // Minimum swipe distance
+const SWIPE_THRESHOLD = 50;
 
 document.addEventListener('touchstart', (e) => {
     if (window.innerWidth > 768) return;
-    touchStartX = e.changedTouches[0].screenX;
+    touchStartX = e.changedTouches[0].clientX;
 }, {passive: true});
 
 document.addEventListener('touchend', (e) => {
     if (window.innerWidth > 768) return;
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-}, {passive: true});
-
-function handleSwipe() {
+    touchEndX = e.changedTouches[0].clientX;
+    
+    const swipeDistance = touchEndX - touchStartX;
     const sidebar = document.getElementById('sidebar');
     const isOpen = sidebar.classList.contains('open');
-    
-    // Swipe right to open
-    if (!isOpen && touchEndX - touchStartX > swipeThreshold) {
-        openSidebar();
-    }
-    // Swipe left to close
-    else if (isOpen && touchStartX - touchEndX > swipeThreshold) {
-        closeSidebar();
-    }
-}
 
-// Updated toggle functions
-function toggleSidebar() {
-    const sidebar = document.getElementById('sidebar');
-    if (sidebar.classList.contains('open')) {
-        closeSidebar();
-    } else {
-        openSidebar();
+    if (!isOpen && swipeDistance > SWIPE_THRESHOLD) {
+        toggleSidebar();
+    } else if (isOpen && swipeDistance < -SWIPE_THRESHOLD) {
+        toggleSidebar();
     }
-}
+}, {passive: true});
 
 function openSidebar() {
     const sidebar = document.getElementById('sidebar');
