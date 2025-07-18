@@ -156,18 +156,19 @@ const tasksHTML = filteredTasks.map(task => `
             </div>
             
             <!-- Priority Button (Star Icon) -->
-            <button onclick="togglePriority('${task.id}')" 
-                    style="background: none; border: none; cursor: pointer; font-size: 1.2em;">
+            <button class="priority-btn ${task.priority ? 'active' : ''}" 
+                    onclick="togglePriority('${task.id}')">
                 ${task.priority ? '⭐' : '☆'}
             </button>
         </div>
         
         <!-- Notes Input -->
         <div style="margin-left: 28px; margin-top: 4px;">
-            <input type="text" placeholder="Add notes..." 
+            <input class="notes-input" 
+                   type="text" 
+                   placeholder="Add notes..." 
                    value="${task.notes || ''}" 
-                   onchange="updateTaskNote('${task.id}', this.value)"
-                   style="width: 100%; padding: 4px;">
+                   onchange="updateTaskNote('${task.id}', this.value)">
         </div>
     </div>
 `).join('');
