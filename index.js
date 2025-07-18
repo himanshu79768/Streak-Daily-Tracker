@@ -151,19 +151,17 @@ function renderSchedule() {
                    onchange="toggleTask('${task.id}')" id="${task.id}">
             <div class="task-text">
                 <strong>${task.subject}</strong> - ${task.chapter}
+                ${task.priority ? '<span style="color: #e53e3e; margin-left: 8px;">★ Priority</span>' : ''}
             </div>
         </div>
-        <div style="display: flex; align-items: center; gap: 8px; margin-left: 28px; margin-top: 4px;">
-            <button class="priority-toggle" onclick="togglePriority('${task.id}')" 
-                    style="${task.priority ? 'background-color: #feb2b2;' : ''}">
-                ${task.priority ? '★ Priority' : 'Mark Priority'}
+        <div style="display: flex; align-items: center; gap: 8px; margin-left: 28px;">
+            <button class="priority-toggle" onclick="togglePriority('${task.id}')">
+                ${task.priority ? 'Remove Priority' : 'Mark Priority'}
             </button>
-            <textarea class="task-note" placeholder="Add notes..." 
-                     onchange="updateTaskNote('${task.id}', this.value)">${task.notes}</textarea>
+            <textarea class="task-note" placeholder="Add notes..." onchange="updateTaskNote('${task.id}', this.value)">${task.notes}</textarea>
         </div>
     </div>
 `).join('');
-
         block.innerHTML = `
             <div class="day-header">
                 <div class="day-title" style="${dateStyle}">${formattedDate}</div>
