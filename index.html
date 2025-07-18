@@ -19,7 +19,7 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #F8F7F6;
+            background-color: #FFFFFF;
             min-height: 100vh;
             color: #2d3748;
            
@@ -49,7 +49,7 @@
 
         .sidebar {
             width: 250px;
-            background: #f1f1f0;
+            background: #FFFFFF;
             padding: 24px;
             position: fixed;
             height: 100%;
@@ -72,10 +72,9 @@
         left: 0;
         width: 100%;
         height: 100%;
-        
-background-color: rgba(0, 0, 0, 0.3);
+background-color: rgba(0,0,0,.4);
         opacity: 0;
-        transition: all 0.3s ease-in-out;
+transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 transform: translateX(0%);
         z-index: 1;
     }
@@ -120,17 +119,17 @@ transform: translateX(0%);
         .sidebar-menu {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
         }
 
         .sidebar-btn {
             background: transparent;
             border: none;
-            padding: 12px;
+            padding: 14px;
             text-align: left;
-            font-size: 0.875rem;
-            color: #212222;
-            border-radius: 15px;
+            font-size: 0.880rem;
+            color: #2d3748;
+            border-radius: 14px;
             cursor: pointer;
             transition: background 0.2s ease;
             font-weight: 500;
@@ -144,7 +143,7 @@ transform: translateX(0%);
         }
 
         .sidebar-btn:hover {
-            background: #e4e3e2;
+            background: #f5f5f5;
             color: #000000;
         }
 
@@ -154,8 +153,8 @@ transform: translateX(0%);
         }
 
         .sidebar-btn.active {
-            background: #e4e3e2;
-            color: #000000;
+            background: #ecf2fe;
+            color: #4b6fdf;
         }
         .dark-mode .sidebar-btn.active {
             background: #414040;
@@ -166,7 +165,6 @@ transform: translateX(0%);
         position: absolute;
         top: 16px;
         left: 8px;
-right: 3px;
         }
 
 
@@ -200,7 +198,7 @@ right: 3px;
             margin: 0 auto;
             display: block;
            margin-top: -25px;
-  background-color: #ffffff;
+  background-color: #fafafa;
  color: #0d0c22;
   transition: 0.3s ease;
   
@@ -262,7 +260,7 @@ right: 3px;
             right: 20px;
             font-size: 0.875rem;
             color: #555145;
-            background-color: #ffffff;
+            background-color: #fafafa;
             border-radius: 8px;
             padding: 12px;
         }
@@ -280,7 +278,7 @@ right: 3px;
         }
 
         .stat-card {
-            background: #ffffff;
+            background: #fafafa;
             border-radius: 12px;
             padding: 16px;
             text-align: center;
@@ -314,7 +312,7 @@ right: 3px;
         }
 
         .controls {
-            background: #ffffff;
+            background: #fafafa;
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 24px;
@@ -521,7 +519,7 @@ right: 3px;
         }
 
         .progress-section {
-            background: #ffffff;
+            background: #fafafa;
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 24px;
@@ -536,7 +534,7 @@ right: 3px;
         .progress-bar {
             width: 100%;
             height: 10px;
-            background: #e2e8f0;
+            background: #ecf2fe;
             border-radius: 5px;
             overflow: hidden;
             margin-top: 14px;
@@ -549,7 +547,7 @@ right: 3px;
 
         .progress {
             height: 100%;
-            background: #3182ce;
+            background: #4b6fe1;
             border-radius: 5px;
             transition: width 0.5s ease;
         }
@@ -562,7 +560,7 @@ right: 3px;
         }
 
         .subject-card {
-            background: #f7fafc;
+            background: #fafafa;
             border-radius: 8px;
             padding: 12px;
             border-left: 4px solid #3E9020;
@@ -666,7 +664,7 @@ right: 3px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
  .day-block {
-    background: #f7fafc;
+    background: #fafafa;
     border-radius: 8px;
     padding: 16px;
     margin-bottom: 16px;
@@ -747,7 +745,7 @@ right: 3px;
             align-items: left;
             gap: 8px;
             padding: 10px;
-            background: #ffffff;
+            background: #fafafa;
             border-radius: 8px;
             transition: box-shadow 0.2s ease;
             resize: vertical;
@@ -914,7 +912,7 @@ right: 3px;
 
         .calendar-day {
             aspect-ratio: 1;
-            background: #ffffff;
+            background: #fafafa;
             border-radius: 8px;
             padding: 8px;
             display: flex;
@@ -960,7 +958,7 @@ right: 3px;
             top: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0,0,0,.4);
             animation: fadeIn 0.3s ease;
             justify-content: center;
             align-items: center;
