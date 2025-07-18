@@ -143,22 +143,21 @@ function renderSchedule() {
 
         const formattedDate = `Day ${day.day} - ${day.date.getDate()} ${day.date.toLocaleString('en-US', { month: 'short' })} ${day.date.getFullYear()}${isPast ? ' (Passed)' : ''}`;
         const dateStyle = isPast ? 'color: red;' : '';
-
-        const tasksHTML = filteredTasks.map(task => `
-    <div class="task-item ${task.completed ? 'completed' : ''} ${task.priority ? 'priority' : ''}">
-        <div style="display: flex; align-items: center; gap: 8px;">
-            <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} 
+const tasksHTML = filteredTasks.map(task => `
+    <div class="task-item">
+        <div>
+            <input type="checkbox" ${task.completed ? 'checked' : ''} 
                    onchange="toggleTask('${task.id}')" id="${task.id}">
-            <div class="task-text">
-                <strong>${task.subject}</strong> - ${task.chapter}
-                ${task.priority ? '<span style="color: #e53e3e; margin-left: 8px;">★ Priority</span>' : ''}
-            </div>
+            <strong>${task.subject}</strong> - ${task.chapter}
+            ${task.priority ? '[PRIORITY]' : ''}
         </div>
-        <div style="display: flex; align-items: center; gap: 8px; margin-left: 28px;">
-            <button class="priority-toggle" onclick="togglePriority('${task.id}')">
-                ${task.priority ? 'Remove Priority' : 'Mark Priority'}
+        <div>
+            <button onclick="togglePriority('${task.id}')">
+                ${task.priority ? 'Remove Priority' : 'Make Priority'}
             </button>
-            <textarea class="task-note" placeholder="Add notes..." onchange="updateTaskNote('${task.id}', this.value)">${task.notes}</textarea>
+            <button onclick="editTask('${task.id}')">Edit</button>
+            <button onclick="deleteTask('${task.id}')">Delete</button>
+            <button onclick="showNotes('${task.id}')">Notes</button>
         </div>
     </div>
 `).join('');
