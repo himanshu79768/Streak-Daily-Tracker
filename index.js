@@ -702,14 +702,23 @@ function toggleDarkMode() {
 }
 
 function openGoalModal() {
-    document.getElementById('goalModal').style.display = 'flex';
+    document.getElementById('goalModal').classList.add('active');
     document.body.classList.add('modal-open');
 }
 
 function closeGoalModal() {
-    document.getElementById('goalModal').style.display = 'none';
+   document.getElementById('goalModal').classList.remove('active');
     document.body.classList.remove('modal-open');
 }
+
+// Close modals when clicking overlay
+document.getElementById('overlay').addEventListener('click', function() {
+    if (window.innerWidth <= 768) {
+        toggleSidebar();
+    }
+    closeExportModal();
+    closeGoalModal();
+});
 
 function setWeeklyGoal() {
     weeklyGoal = parseInt(document.getElementById('weeklyGoal').value) || 50;
@@ -874,12 +883,12 @@ function exportToCSV() {
 }
 
 function openExportModal() {
-    document.getElementById('exportModal').style.display = 'flex';
+    document.getElementById('exportModal').classList.add('active');
     document.body.classList.add('modal-open');
 }
 
 function closeExportModal() {
-    document.getElementById('exportModal').style.display = 'none';
+     document.getElementById('exportModal').classList.remove('active');
     document.body.classList.remove('modal-open');
 }
 
