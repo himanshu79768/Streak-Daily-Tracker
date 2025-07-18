@@ -190,27 +190,44 @@ const tasksHTML = filteredTasks.map(task => `
     });
 }
 
+// Hamburger button fix
+document.querySelector('.hamburger').addEventListener('click', function(e) {
+    e.stopPropagation(); // Prevent event bubbling
+    toggleSidebar();
+});
+
 function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
+    const isOpening = !sidebar.classList.contains('open');
+    
     sidebar.classList.toggle('open');
-    document.body.classList.toggle('modal-open');
-    document.getElementById('overlay').classList.toggle('active');
+    document.body.classList.toggle('modal-open', isOpening);
+    document.getElementById('overlay').classList.toggle('active', isOpening);
 }
 
-// Optimized swipe handlers
+// Swipe detection with improved threshold
 let touchStartX = 0;
-let touchEndX = 0;
-const SWIPE_THRESHOLD = 50;
+const SWIPE_THRESHOLD = 60; // Increased threshold for better UX
 
 document.addEventListener('touchstart', (e) => {
     if (window.innerWidth > 768) return;
-    touchStartX = e.changedTouches[0].clientX;
+    touchStartX = e.touches[0].clientX;
 }, {passive: true});
+
+document.addEventListener('touchmove', (e) => {
+    if (window.innerWidth > 768) return;
+    const touchX = e.touches[0].clientX;
+    const sidebar = document.getElementById('sidebar');
+    
+    // Prevent scrolling when swiping horizontally
+    if (Math.abs(touchX - touchStartX) > 10) {
+        e.preventDefault();
+    }
+}, {passive: false});
 
 document.addEventListener('touchend', (e) => {
     if (window.innerWidth > 768) return;
-    touchEndX = e.changedTouches[0].clientX;
-    
+    const touchEndX = e.changedTouches[0].clientX;
     const swipeDistance = touchEndX - touchStartX;
     const sidebar = document.getElementById('sidebar');
     const isOpen = sidebar.classList.contains('open');
