@@ -417,10 +417,6 @@ function checkWeeklyGoal() {
         });
     }
 
-    const currentWeek = weeklyData[Math.floor((new Date() - new Date(schedule[0].date)) / (1000 * 60 * 60 * 24 * 7))];
-    if (currentWeek && currentWeek.progress >= weeklyGoal) {
-        alert(`Congratulations! You've achieved your weekly goal of ${weeklyGoal}% completion for Week ${currentWeek.week}!`);
-    }
 }
 
 function switchView(view) {
