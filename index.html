@@ -796,14 +796,14 @@ right: 3px;
             color: #a0aec0;
         }
 
-       /* ===== Priority Button (Star Icon) ===== */
+ /* Priority Button */
 .priority-btn {
   background: none;
   border: none;
   cursor: pointer;
   font-size: 1.2em;
   padding: 6px;
-  border-radius: 50%; /* Circular button */
+  border-radius: 50%;
   width: 32px;
   height: 32px;
   display: flex;
@@ -818,29 +818,17 @@ right: 3px;
   background: rgba(255, 193, 7, 0.1);
 }
 .priority-btn:hover {
-  background: rgba(255, 193, 7, 0.2); /* Hover glow */
+  background: rgba(255, 193, 7, 0.2);
 }
 .priority-btn.active {
   color: #ff5722; /* Orange (priority) */
   background: rgba(255, 87, 34, 0.1);
 }
 
-/* Dark Mode */
-@media (prefers-color-scheme: dark) {
-  .priority-btn {
-    color: #ffd700; /* Brighter gold */
-    background: rgba(255, 215, 0, 0.1);
-  }
-  .priority-btn.active {
-    color: #ff7043; /* Soft orange */
-    background: rgba(255, 112, 67, 0.1);
-  }
-}
-
-/* ===== Notes Input (iOS Style) ===== */
+/* Notes Input */
 .notes-input {
   width: 100%;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   font-size: 14px;
@@ -848,28 +836,36 @@ right: 3px;
   outline: none;
 }
 
-/* Light Mode */
+/* Light Mode Input */
 .notes-input {
   background: #f9f9f9;
   color: #333;
 }
 .notes-input:focus {
-  border-color: #007aff; /* iOS blue */
+  border-color: #007aff;
   box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.1);
 }
 
-/* Dark Mode */
+/* Dark Mode Support */
 @media (prefers-color-scheme: dark) {
+  .priority-btn {
+    color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+  }
+  .priority-btn.active {
+    color: #ff7043;
+    background: rgba(255, 112, 67, 0.1);
+  }
+  
   .notes-input {
     background: #2a2a2a;
     border-color: #444;
     color: #fff;
   }
   .notes-input:focus {
-    border-color: #0a84ff; /* Dark mode blue */
+    border-color: #0a84ff;
   }
 }
-
         .calendar-view {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
