@@ -143,27 +143,30 @@ function renderSchedule() {
 
         const formattedDate = `Day ${day.day} - ${day.date.getDate()} ${day.date.toLocaleString('en-US', { month: 'short' })} ${day.date.getFullYear()}${isPast ? ' (Passed)' : ''}`;
         const dateStyle = isPast ? 'color: red;' : '';
+
 const tasksHTML = filteredTasks.map(task => `
     <div class="task-item ${task.completed ? 'completed' : ''}">
         <div style="display: flex; align-items: center; gap: 8px;">
             <!-- Checkbox -->
-            <input type="checkbox" ${task.completed ? 'checked' : ''} 
+            <input type="checkbox" class="task-checkbox" 
+                   ${task.completed ? 'checked' : ''}
                    onchange="toggleTask('${task.id}')" id="${task.id}">
             
             <!-- Task Info -->
-            <div>
+            <div class="task-text">
                 <strong>${task.subject}</strong> - ${task.chapter}
             </div>
-            
-            <!-- Priority Button (Star Icon) -->
-            <button class="priority-btn ${task.priority ? 'active' : ''}" 
-                    onclick="togglePriority('${task.id}')">
-                ${task.priority ? '⭐' : '☆'}
-            </button>
         </div>
         
-        <!-- Notes Input -->
-        <div style="margin-left: 28px; margin-top: 4px;">
+        <!-- Action Row (Button + Notes) -->
+        <div class="action-row">
+            <!-- Priority Button -->
+            <button class="priority-btn ${task.priority ? 'active' : ''}" 
+                    onclick="togglePriority('${task.id}')">
+                <span class="star-icon">${task.priority ? '★' : '☆'}</span>
+            </button>
+            
+            <!-- Notes Input -->
             <input class="notes-input" 
                    type="text" 
                    placeholder="Add notes..." 
@@ -172,6 +175,7 @@ const tasksHTML = filteredTasks.map(task => `
         </div>
     </div>
 `).join('');
+
         block.innerHTML = `
             <div class="day-header">
                 <div class="day-title" style="${dateStyle}">${formattedDate}</div>
