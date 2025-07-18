@@ -796,75 +796,115 @@ right: 3px;
             color: #a0aec0;
         }
 
- /* Priority Button */
-.priority-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 1.2em;
-  padding: 6px;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-}
-
-/* Light Mode */
-.priority-btn {
-  color: #ffc107; /* Gold (unselected) */
-  background: rgba(255, 193, 7, 0.1);
-}
-.priority-btn:hover {
-  background: rgba(255, 193, 7, 0.2);
-}
-.priority-btn.active {
-  color: #ff5722; /* Orange (priority) */
-  background: rgba(255, 87, 34, 0.1);
-}
-
-/* Notes Input */
-.notes-input {
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 14px;
-  transition: all 0.3s ease;
-  outline: none;
-}
-
-/* Light Mode Input */
-.notes-input {
-  background: #f9f9f9;
-  color: #333;
-}
-.notes-input:focus {
-  border-color: #007aff;
-  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.1);
-}
-
-/* Dark Mode Support */
+/* Dark Mode - Proper System Adaptation */
 @media (prefers-color-scheme: dark) {
-  .priority-btn {
-    color: #ffd700;
-    background: rgba(255, 215, 0, 0.1);
-  }
-  .priority-btn.active {
-    color: #ff7043;
-    background: rgba(255, 112, 67, 0.1);
-  }
-  
-  .notes-input {
-    background: #2a2a2a;
-    border-color: #444;
-    color: #fff;
-  }
-  .notes-input:focus {
-    border-color: #0a84ff;
-  }
+    .task-item {
+        background: #1e1e1e;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+}
+
+/* Completed Task Styling */
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* Action Row */
+.action-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    margin-left: 28px;
+}
+
+/* Premium Star Button */
+.priority-btn {
+    --star-size: 20px;
+    --btn-size: 36px;
+    --active-color: #FF9F43;
+    --inactive-color: #CCCCCC;
+    
+    width: var(--btn-size);
+    height: var(--btn-size);
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.priority-btn::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 159, 67, 0.1);
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.priority-btn:hover::before {
+    transform: scale(1);
+}
+
+.priority-btn.active::before {
+    background: rgba(255, 159, 67, 0.2);
+}
+
+.star-icon {
+    font-size: var(--star-size);
+    color: var(--inactive-color);
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.priority-btn.active .star-icon {
+    color: var(--active-color);
+    text-shadow: 0 0 8px rgba(255, 159, 67, 0.4);
+}
+
+/* Notes Input - Fixed Color Scheme */
+.notes-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #f9f9f9;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.notes-input:focus {
+    border-color: #007AFF;
+    box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.1);
+    outline: none;
+}
+
+/* Dark Mode Fixes (works on all devices) */
+@media (prefers-color-scheme: dark) {
+    .notes-input {
+        background: #2a2a2a;
+        border-color: #444;
+        color: #fff;
+    }
+    
+    .priority-btn {
+        --active-color: #FFB347;
+        --inactive-color: #666666;
+    }
+    
+    .notes-input:focus {
+        border-color: #0A84FF;
+    }
 }
         .calendar-view {
             display: grid;
