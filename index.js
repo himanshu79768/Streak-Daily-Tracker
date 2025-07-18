@@ -691,7 +691,7 @@ function toggleDarkMode() {
             metaThemeColor.setAttribute('content', '#212121');
             button.textContent = 'Toggle Light Mode';
         } else {
-            metaThemeColor.setAttribute('content', '#F8F7F6');
+            metaThemeColor.setAttribute('content', '#FFFFFF');
             button.textContent = 'Toggle Dark Mode';
         }
 
