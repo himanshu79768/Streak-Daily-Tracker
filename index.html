@@ -796,18 +796,77 @@ right: 3px;
             color: #a0aec0;
         }
 
-        .priority-toggle, .reminder-toggle, .timer-btn {
-            background: none;
-            border: none;
-            color: #3182ce;
-            cursor: pointer;
-            font-size: 0.75rem;
-            margin-left: 8px;
-        }
+      /* Priority Toggle Styles */
+.priority-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 0.75rem;
+  margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2em;
+  height: 2em;
+}
 
-        .priority-toggle:hover, .reminder-toggle:hover, .timer-btn:hover {
-            text-decoration: underline;
-        }
+.priority-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Heart Checkbox Styles */
+.container {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+}
+
+.container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transition: 100ms;
+}
+
+.checkmark svg {
+  width: 1em;
+  height: 1em;
+}
+
+.container input:checked ~ .checkmark path {
+  fill: #FF5353;
+  stroke-width: 0;
+}
+
+.container input:checked ~ .checkmark {
+  animation: like_effect 400ms ease;
+}
+
+@keyframes like_effect {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 
         .task-note {
             width: 100%;
