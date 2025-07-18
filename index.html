@@ -796,40 +796,79 @@ right: 3px;
             color: #a0aec0;
         }
 
-        .priority-toggle, .reminder-toggle, .timer-btn {
-            background: none;
-            border: none;
-            color: #3182ce;
-            cursor: pointer;
-            font-size: 0.75rem;
-            margin-left: 8px;
-        }
+       /* ===== Priority Button (Star Icon) ===== */
+.priority-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2em;
+  padding: 6px;
+  border-radius: 50%; /* Circular button */
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
 
-        .priority-toggle:hover, .reminder-toggle:hover, .timer-btn:hover {
-            text-decoration: underline;
-        }
+/* Light Mode */
+.priority-btn {
+  color: #ffc107; /* Gold (unselected) */
+  background: rgba(255, 193, 7, 0.1);
+}
+.priority-btn:hover {
+  background: rgba(255, 193, 7, 0.2); /* Hover glow */
+}
+.priority-btn.active {
+  color: #ff5722; /* Orange (priority) */
+  background: rgba(255, 87, 34, 0.1);
+}
 
-        .task-note {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #e2e8f0;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            margin-top: 8px;
-            resize: vertical;
-             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .priority-btn {
+    color: #ffd700; /* Brighter gold */
+    background: rgba(255, 215, 0, 0.1);
+  }
+  .priority-btn.active {
+    color: #ff7043; /* Soft orange */
+    background: rgba(255, 112, 67, 0.1);
+  }
+}
 
-        .dark-mode .task-note {
-            background: #171717;
-            border: none;
-            color: whitesmoke;
-        }
+/* ===== Notes Input (iOS Style) ===== */
+.notes-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  outline: none;
+}
 
-        .task-note:focus {
-            outline: none;
-            border-color: #3182ce;
-        }
+/* Light Mode */
+.notes-input {
+  background: #f9f9f9;
+  color: #333;
+}
+.notes-input:focus {
+  border-color: #007aff; /* iOS blue */
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.1);
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .notes-input {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #fff;
+  }
+  .notes-input:focus {
+    border-color: #0a84ff; /* Dark mode blue */
+  }
+}
 
         .calendar-view {
             display: grid;
