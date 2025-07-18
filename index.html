@@ -796,13 +796,12 @@ right: 3px;
             color: #a0aec0;
         }
 
-/* Dark Mode - Proper System Adaptation */
-@media (prefers-color-scheme: dark) {
-    .task-item {
+
+    .dark-mode .task-item {
         background: #1e1e1e;
         box-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
-}
+
 
 /* Completed Task Styling */
 .task-item.completed .task-text {
@@ -889,23 +888,22 @@ right: 3px;
     outline: none;
 }
 
-/* Dark Mode Fixes (works on all devices) */
-@media (prefers-color-scheme: dark) {
-    .notes-input {
+
+    .dark-mode .notes-input {
         background: #2a2a2a;
         border-color: #444;
         color: #fff;
     }
     
-    .priority-btn {
+    .dark-mode .priority-btn {
         --active-color: #FFB347;
         --inactive-color: #666666;
     }
     
-    .notes-input:focus {
+    .dark-mode .notes-input:focus {
         border-color: #0A84FF;
     }
-}
+
         .calendar-view {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
