@@ -955,7 +955,7 @@ right: 3px;
         .modal {
             display: none;
             position: fixed;
-            z-index: 1000;
+            z-index: 2000;
             left: 0;
             top: 0;
             width: 100%;
@@ -965,6 +965,11 @@ right: 3px;
             justify-content: center;
             align-items: center;
         }
+
+        .modal.active {
+    display: block;
+}
+
 
         .modal-content {
             background: #ffffff;
@@ -1118,7 +1123,10 @@ right: 3px;
         width: 280px;
         transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
         will-change: transform; /* Hardware acceleration */
+          backdrop-filter: none !important; /* Remove blur effect */
+    -webkit-backdrop-filter: none !important;
     }
+         
 
     .content {
         transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
@@ -1138,10 +1146,10 @@ right: 3px;
     .overlay {
         transition: opacity 0.25s ease;
     }
-}
-
-           
-
+          .overlay.active {
+        z-index: 999; /* Below sidebar but above content */
+    }
+     
             .stats-grid {
                 grid-template-columns: 1fr;
             }
@@ -1189,6 +1197,29 @@ right: 3px;
             }
        
     }
+
+        /* PC Layout Restoration */
+@media (min-width: 769px) {
+    .sidebar {
+        transform: translateX(0) !important;
+        width: 250px !important;
+        position: relative !important;
+    }
+    
+    .content {
+        transform: translateX(0) !important;
+        margin-left: 250px !important;
+    }
+    
+    .hamburger {
+        display: none !important;
+    }
+    
+    .overlay {
+        display: none !important;
+    }
+}
+
 
     </style>
 </head>
