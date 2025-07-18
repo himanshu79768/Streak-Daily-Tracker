@@ -190,20 +190,72 @@ const tasksHTML = filteredTasks.map(task => `
     });
 }
 
+// Mobile swipe detection (only for screens <= 768px)
+let touchStartX = 0;
+let touchEndX = 0;
+const swipeThreshold = 50; // Minimum swipe distance
+
+document.addEventListener('touchstart', (e) => {
+    if (window.innerWidth > 768) return;
+    touchStartX = e.changedTouches[0].screenX;
+}, {passive: true});
+
+document.addEventListener('touchend', (e) => {
+    if (window.innerWidth > 768) return;
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+}, {passive: true});
+
+function handleSwipe() {
+    const sidebar = document.getElementById('sidebar');
+    const isOpen = sidebar.classList.contains('open');
+    
+    // Swipe right to open
+    if (!isOpen && touchEndX - touchStartX > swipeThreshold) {
+        openSidebar();
+    }
+    // Swipe left to close
+    else if (isOpen && touchStartX - touchEndX > swipeThreshold) {
+        closeSidebar();
+    }
+}
+
+// Updated toggle functions
 function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-    
-    sidebar.classList.toggle('open');
-    overlay.classList.toggle('active');
-    
-    // Toggle body scroll based on sidebar state
     if (sidebar.classList.contains('open')) {
-        document.body.classList.add('modal-open');
+        closeSidebar();
     } else {
+        openSidebar();
+    }
+}
+
+function openSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const content = document.querySelector('.content');
+    
+    if (window.innerWidth <= 768) {
+        sidebar.classList.add('open');
+        overlay.classList.add('active');
+        document.body.classList.add('modal-open');
+    }
+}
+
+function closeSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const content = document.querySelector('.content');
+    
+    if (window.innerWidth <= 768) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
         document.body.classList.remove('modal-open');
     }
 }
+
+// Close sidebar when clicking overlay
+document.getElementById('overlay').addEventListener('click', closeSidebar);
 
 function renderCalendar() {
     const calendar = document.getElementById('calendar');
