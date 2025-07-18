@@ -197,14 +197,15 @@ document.querySelector('.hamburger').addEventListener('click', function(e) {
 });
 
 function toggleSidebar() {
-    const sidebar = document.getElementById('sidebar');
-    const isOpening = !sidebar.classList.contains('open');
-    
-    sidebar.classList.toggle('open');
-    document.body.classList.toggle('modal-open', isOpening);
-    document.getElementById('overlay').classList.toggle('active', isOpening);
+    if (window.innerWidth <= 768) {
+        const sidebar = document.getElementById('sidebar');
+        const isOpening = !sidebar.classList.contains('open');
+        
+        sidebar.classList.toggle('open');
+        document.getElementById('overlay').classList.toggle('active');
+        document.body.classList.toggle('modal-open', isOpening);
+    }
 }
-
 // Swipe detection with improved threshold
 let touchStartX = 0;
 const SWIPE_THRESHOLD = 60; // Increased threshold for better UX
