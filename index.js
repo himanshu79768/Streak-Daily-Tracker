@@ -145,21 +145,23 @@ function renderSchedule() {
         const dateStyle = isPast ? 'color: red;' : '';
 
         const tasksHTML = filteredTasks.map(task => `
-            <div class="task-item ${task.completed ? 'completed' : ''} ${task.priority ? 'priority' : ''}">
-                <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} 
-                       onchange="toggleTask('${task.id}')" id="${task.id}">
-                <div class="task-text">
-                    <strong>${task.subject}</strong>: ${task.chapter}
-                    <br>${task.priority ? '<span style="color: #e53e3e; margin-left: 2px;">★ Priority</span>' : ''}</br>
-                </div>
-                <div>
-                    <button class="priority-toggle" onclick="togglePriority('${task.id}')">
-                        ${task.priority ? 'Remove Priority' : 'Mark Priority'}
-                    </button>
-                </div>
-                <textarea class="task-note" placeholder="Add notes..." onchange="updateTaskNote('${task.id}', this.value)">${task.notes}</textarea>
+    <div class="task-item ${task.completed ? 'completed' : ''} ${task.priority ? 'priority' : ''}">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} 
+                   onchange="toggleTask('${task.id}')" id="${task.id}">
+            <div class="task-text">
+                <strong>${task.subject}</strong> - ${task.chapter}
+                ${task.priority ? '<span style="color: #e53e3e; margin-left: 8px;">★ Priority</span>' : ''}
             </div>
-        `).join('');
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-left: 28px;">
+            <button class="priority-toggle" onclick="togglePriority('${task.id}')">
+                ${task.priority ? 'Remove Priority' : 'Mark Priority'}
+            </button>
+            <textarea class="task-note" placeholder="Add notes..." onchange="updateTaskNote('${task.id}', this.value)">${task.notes}</textarea>
+        </div>
+    </div>
+`).join('');
 
         block.innerHTML = `
             <div class="day-header">
