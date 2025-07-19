@@ -43,6 +43,12 @@ function updateDateTime() {
     document.getElementById('dateTime').textContent = formatDateTime(now);
 }
 
+document.addEventListener('keydown', function (event) {
+  // Shift + D → Dark mode
+  if (event.shiftKey && event.code === 'KeyD') {
+    toggleDarkMode();
+  }
+
 function generateSchedule() {
     schedule = [];
     // Fixed start date - this should never change
