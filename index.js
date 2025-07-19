@@ -60,6 +60,36 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
+document.addEventListener('keydown', function(event) {
+    const isTyping = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+
+    // Search shortcut (/) - only works when not typing
+    if (event.key === '/' && !isTyping) {
+        event.preventDefault();
+        document.getElementById('searchTasks').focus();
+    }
+
+    // View shortcuts (Shift + Key) - case-insensitive
+    else if (event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey) {
+        const keyPressed = event.key.toLowerCase(); // Normalize to lowercase for case-insensitive check
+
+        switch (keyPressed) {
+            case 'l':
+                event.preventDefault();
+                switchView('list');
+                break;
+            case 'c':
+                event.preventDefault();
+                switchView('calendar');
+                break;
+            case 'g':
+                event.preventDefault();
+                switchView('analytics');
+                break;
+        }
+    }
+});
+
 function generateSchedule() {
     schedule = [];
     // Fixed start date - this should never change
