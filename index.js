@@ -90,29 +90,6 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-// Modal functionality
-const shortcutModal = document.getElementById('shortcutModal');
-const shortcutBtn = document.getElementById('shortcutKeysBtn');
-const closeModal = document.querySelector('.close-modal');
-
-// Open modal
-shortcutBtn.addEventListener('click', () => {
-    shortcutModal.classList.remove('hidden');
-});
-
-// Close handlers
-closeModal.addEventListener('click', () => shortcutModal.classList.add('hidden'));
-window.addEventListener('click', (e) => e.target === shortcutModal && shortcutModal.classList.add('hidden'));
-document.addEventListener('keydown', (e) => e.key === 'Escape' && !shortcutModal.classList.contains('hidden') && shortcutModal.classList.add('hidden'));
-
-// Add Shift+? shortcut to open modal
-document.addEventListener('keydown', (e) => {
-    if (e.shiftKey && e.key === '?') {
-        e.preventDefault();
-        shortcutModal.classList.remove('hidden');
-    }
-});
-
 function generateSchedule() {
     schedule = [];
     // Fixed start date - this should never change
