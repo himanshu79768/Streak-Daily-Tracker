@@ -126,17 +126,37 @@ transform: translateX(0%);
         .user-menu-btn {
     background: none;
     border: none;
-    font-size: 20px;
+    font-size: 22px;
     cursor: pointer;
     padding: 4px 8px;
     border-radius: 5px;
     transition: background-color 0.2s;
             margin-left: auto;
+            margin-bottom: 2px;
 }
 
 .user-menu-btn:hover {
     background-color: #eee;
 }
+
+        .user-info-modal {
+    display: none;
+    position: absolute;
+    bottom: 60px; /* adjust based on your layout */
+    right: 12px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 12px;
+    font-size: 14px;
+    z-index: 100;
+}
+
+.user-info-modal p {
+    margin: 4px 0;
+}
+
 
         .sidebar-menu {
             display: flex;
@@ -1290,8 +1310,14 @@ transform: translateX(0%);
     <img src="https://i.ibb.co/yFCx0vpN/20240627-004715.jpg" alt="User Photo">
                 </div>
                 <div class="user-name">Himanshu B</div>
-                <button class="user-menu-btn">⋮</button>
+                 <button class="user-menu-btn" onclick="toggleUserModal()">⋮</button>
             </div>
+            <!-- Info Modal -->
+<div class="user-info-modal" id="userInfoModal">
+    <p><strong>Name:</strong> Himanshu B</p>
+    <p><strong>Email:</strong> himanshu@email.com</p>
+    <p><strong>Member Since:</strong> 2023</p>
+</div>
         </div>
          <div class="overlay" id="overlay"></div> 
   <div class="hamburger" onclick="toggleSidebar()">☰</div>
