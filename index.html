@@ -1201,7 +1201,7 @@ transform: translateX(0%);
         margin: 10px 0 10px 16px; /* Add some margin instead */
         z-index: 1100;
         top: 16px;
-        left: 9px; /* Initial position on left */
+        left: 6px; /* Initial position on left */
         transition: left 0.25s cubic-bezier(0.32, 0.72, 0, 1); /* Smooth transition */
     }
 
@@ -1209,7 +1209,8 @@ transform: translateX(0%);
     .sidebar.open ~ .hamburger {
          transform: translateX(240px); /* Move by sidebar width */
         left: auto; /* Reset left positioning */
-        right: 2px; /* Position from right edge */
+        right: 6px; /* Position from right edge */
+z-index: 1100;
 
     }
         
@@ -1247,6 +1248,7 @@ transform: translateX(0%);
 </head>
 <body>
     <div class="container">
+ <div class="hamburger" onclick="toggleSidebar()">☰</div>
         <div class="sidebar" id="sidebar">
             <div class="sidebar-menu">
                 <button class="sidebar-btn active" onclick="switchView('list')">List View</button>
@@ -1264,7 +1266,7 @@ transform: translateX(0%);
             </div>
         </div>
          <div class="overlay" id="overlay"></div> 
-  <div class="hamburger" onclick="toggleSidebar()">☰</div>
+ 
         <div class="content">
             <div class="header">
                  <div class="group">
