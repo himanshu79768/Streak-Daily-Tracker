@@ -43,6 +43,12 @@ function updateDateTime() {
     document.getElementById('dateTime').textContent = formatDateTime(now);
 }
 
+function toggleUserMenu() {
+    const popup = document.getElementById('userPopup');
+    popup.style.display = popup.style.display === 'block' ? 'none' : 'block';
+}
+
+
 function generateSchedule() {
     schedule = [];
     // Fixed start date - this should never change
