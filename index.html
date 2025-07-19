@@ -156,19 +156,23 @@ transform: translateX(0%);
         }
 
         .menu-label {
-            font-size: 12px;
-            font-weight: 500;
-            color: #9ca3af;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555555;
             margin-bottom: 8px;
-            padding-left: 2px;
+            padding-left: 12px;
         }
 
         .menu-labels {
-            font-size: 12px;
-            font-weight: 500;
-            color: #9ca3af;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555555;
             margin-bottom: 8px;
-            padding-left: 2px;
+            padding-left: 12px;
+        }
+
+        .bottom-buttons{
+            margin-top: 15px;
         }
 
         
@@ -1267,7 +1271,9 @@ transform: translateX(0%);
                 <button class="sidebar-btn active" onclick="switchView('list')">List View</button>
                 <button class="sidebar-btn" onclick="switchView('calendar')">Calendar View</button>
                 <button class="sidebar-btn" onclick="switchView('analytics')">Graphical View</button>
+                
                 <small class="menu-labels">Settings</small>  <!-- New label -->
+                <div class="bottom-buttons">
                 <button class="sidebar-btn" onclick="openExportModal()">Export Progress</button>
                 <button class="sidebar-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
                 <button class="sidebar-btn" onclick="openGoalModal()">Set Weekly Goal</button>
