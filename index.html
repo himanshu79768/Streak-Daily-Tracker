@@ -1214,12 +1214,17 @@ transform: translateX(0%);
     }
 
             .logo {
-  display: none; /* Logo hidden by default */
+  position: absolute;
+  left: 16px; /* Adjust to match hamburger's position */
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
             .sidebar.open ~ .header .logo {
-  display: block; /* Show logo */
-  animation: fadeIn 0.3s ease; /* Optional fade effect */
+   opacity: 1; /* Fade in logo */
+  z-index: 11; /* Ensures logo appears above hamburger's space */
 }
         
 .search-box { 
