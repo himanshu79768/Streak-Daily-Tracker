@@ -1265,25 +1265,7 @@ transform: translateX(0%);
 
         /* PC Layout Restoration */
 @media (min-width: 769px) {
-     body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #F8F7F6;
-            min-height: 100vh;
-            color: #2d3748;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            font-size: 16px;
-            user-select: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    touch-action: manipulation;
-    zoom: 90%;
-        }
-
-        body.dark-mode {
-            background-color: #212121;
-            color: #e2e8f0;
-        }
+     
 
         body.modal-open {
             overflow: hidden;
@@ -1296,7 +1278,6 @@ transform: translateX(0%);
 
         .sidebar {
             width: 250px;
-            background: #f1f1f0;
             padding: 24px;
             position: fixed;
             height: 100%;
@@ -1307,10 +1288,6 @@ transform: translateX(0%);
             max-width: 500px; /* Maximum width */
         }
 
-        .dark-mode .sidebar {
-            background: #181818;
-
-        }
 
         .sidebar-header {
             display: flex;
@@ -1319,30 +1296,6 @@ transform: translateX(0%);
             margin-bottom: 24px;
         }
 
-        .user-icon {
-            width: 32px;
-            height: 32px;
-            background: #0a0a0a;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            font-weight: 600;
-            
-        }
-
-   
-         .dark-mode .user-icon {
-            background-color: whitesmoke;
-            color: #000000;
-        }
-
-
-        .user-name {
-            font-size: 1.125rem;
-            font-weight: 700;
-        }
 
         .sidebar-menu {
             display: flex;
@@ -1355,45 +1308,14 @@ transform: translateX(0%);
             border: none;
             padding: 12px;
             text-align: left;
-            font-size: 0.875rem;
-            color: #212222;
             border-radius: 15px;
             cursor: pointer;
             transition: background 0.2s ease;
-            font-weight: 500;
-        }
-
-        .dark-mode .sidebar-btn {
-            color: #e4e3e2;
-        }
-
-        .sidebar-btn:hover {
-            background: #e4e3e2;
-            color: #000000;
-        }
-
-        .dark-mode .sidebar-btn:hover {
-            background: #414040;
-            color: #ffffff;
-        }
-
-        .sidebar-btn.active {
-            background: #e4e3e2;
-            color: #000000;
-        }
-        .dark-mode .sidebar-btn.active {
-            background: #414040;
-            color: #f7f7f7;
+            
         }
 
         .hamburger {
             display: none;
-            font-size: 24px;
-            cursor: pointer;
-            position: fixed;
-            top: 16px;
-            left: 16px;
-            z-index: 1100;
         }
 
         .content {
@@ -1403,18 +1325,11 @@ transform: translateX(0%);
         }
 
         .header {
-            background: #F8F7F6;
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 24px;
-           
             position: relative;
             text-align: center;
-        }
-
-        .dark-mode .header {
-            background:  #212121;
-            
         }
 
         .search-box {
@@ -1424,12 +1339,9 @@ transform: translateX(0%);
             padding-left: 2.5rem;
           border: none;
    border-radius: 12px;
-            font-size: 0.9rem;
             margin: 0 auto;
             display: block;
            margin-top: -25px;
-  background-color: #ffffff;
- color: #0d0c22;
   transition: 0.3s ease;
   
         }
@@ -1507,7 +1419,7 @@ transform: translateX(0%);
             background: #ffffff;
             border-radius: 12px;
             padding: 16px;
-            text-align: center;
+            text-align: left;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -1538,7 +1450,6 @@ transform: translateX(0%);
         }
 
         .controls {
-            background: #ffffff;
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 24px;
@@ -1688,7 +1599,7 @@ transform: translateX(0%);
         }
 
         .progress-section {
-            background: #ffffff;
+            
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 24px;
@@ -1703,7 +1614,7 @@ transform: translateX(0%);
         .progress-bar {
             width: 100%;
             height: 10px;
-            background: #e2e8f0;
+            
             border-radius: 5px;
             overflow: hidden;
             margin-top: 14px;
@@ -1715,7 +1626,6 @@ transform: translateX(0%);
 
         .progress {
             height: 100%;
-            background: #3182ce;
             border-radius: 5px;
             transition: width 0.5s ease;
         }
@@ -1728,7 +1638,6 @@ transform: translateX(0%);
         }
 
         .subject-card {
-            background: #f7fafc;
             border-radius: 8px;
             padding: 12px;
             border-left: 4px solid #3182ce;
@@ -1746,7 +1655,7 @@ transform: translateX(0%);
         .subject-bar {
             width: 100%;
             height: 8px;
-            background: #e2e8f0;
+            
             border-radius: 4px;
             overflow: hidden;
         }
@@ -1757,7 +1666,7 @@ transform: translateX(0%);
 
         .subject-progress-fill {
             height: 100%;
-            background: #3182ce;
+           
             transition: width 0.5s ease;
         }
 
@@ -1913,41 +1822,6 @@ transform: translateX(0%);
 
         .dark-mode .task-item.completed .task-text {
             color: #a0aec0;
-        }
-
-        .priority-toggle, .reminder-toggle, .timer-btn {
-            background: none;
-            border: none;
-            color: #3182ce;
-            cursor: pointer;
-            font-size: 0.75rem;
-            margin-left: 8px;
-        }
-
-        .priority-toggle:hover, .reminder-toggle:hover, .timer-btn:hover {
-            text-decoration: underline;
-        }
-
-        .task-note {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #e2e8f0;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            margin-top: 8px;
-            resize: vertical;
-             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        .dark-mode .task-note {
-            background: #171717;
-            border: none;
-            color: whitesmoke;
-        }
-
-        .task-note:focus {
-            outline: none;
-            border-color: #3182ce;
         }
 
         .calendar-view {
