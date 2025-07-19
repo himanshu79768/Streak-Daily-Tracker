@@ -1197,10 +1197,17 @@ transform: translateX(0%);
         display: block;
         font-size: 24px;
         cursor: pointer;
-        /* Remove position: fixed */
+        position: fixed;
         margin: 10px 0 10px 16px; /* Add some margin instead */
         z-index: 1100;
-        right: 2px;
+        top: 16px;
+        left: 16px; /* Initial position on left */
+        transition: left 0.25s cubic-bezier(0.32, 0.72, 0, 1); /* Smooth transition */
+    }
+
+ /* When sidebar is open, move hamburger to right */
+    .sidebar.open ~ .hamburger {
+        left: calc(280px + 16px); /* Move to right of sidebar */
     }
         
 .search-box { 
