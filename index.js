@@ -48,6 +48,10 @@ document.addEventListener('keydown', function (event) {
   if (event.shiftKey && event.code === 'KeyD') {
     toggleDarkMode();
   }
+
+    if (event.shiftKey && event.code === 'KeyS') {
+    toggleDarkMode();
+  }
 });
 
 function generateSchedule() {
