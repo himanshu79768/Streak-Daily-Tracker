@@ -47,19 +47,14 @@
         }
 
         .sidebar {
-            width: 240px;
+            width: 280px;
             background: #FFFFFF;
-            padding: 24px;
+            padding: 18px;
             position: fixed;
             height: 100%;
             transition: transform 0.3s ease;
             z-index: 1000;
-            resize: horizontal;
-            min-width: 100px; /* Minimum width */
-            max-width: 500px; /* Maximum width */
-            backdrop-filter: none;
             opacity: 1;
-            filter: none;
             display: flex;
     flex-direction: column;
     justify-content: space-between;  /* Pushes menu up, header down */
@@ -1135,12 +1130,12 @@ transform: translateX(0%);
      @media (max-width: 768px) {
     .sidebar {
         transform: translateX(-100%);
-        width: 320px;
+        width: 280px;
         transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
         will-change: transform; /* Hardware acceleration */
-          backdrop-filter: none !important; /* Remove blur effect */
-    -webkit-backdrop-filter: none !important;
-        padding-top: 75px;
+        padding-top: 20px;
+        padding-left: 3px;
+        padding-right: 3px;
     }
          
 
