@@ -197,6 +197,43 @@ transform: translateX(0%);
             margin-top: 35px;
         }
 
+.shortcut-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.shortcut-list li {
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+kbd {
+    background: var(--card-bg); /* Use your theme variable */
+    padding: 3px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    font-family: monospace;
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+
+.shortcut-hint {
+    margin-left: 8px;
+    background: var(--accent-color);
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
         
 
         .sidebar-btn:hover {
@@ -1999,19 +2036,26 @@ transform: translateX(0%);
 <body>
     <div class="container">
         <div class="sidebar" id="sidebar">
-            <div class="sidebar-menu">
-                <small class="menu-label">Views</small>  <!-- New label -->
-                <button class="sidebar-btn active" onclick="switchView('list')">List View</button>
-                <button class="sidebar-btn" onclick="switchView('calendar')">Calendar View</button>
-                <button class="sidebar-btn" onclick="switchView('analytics')">Graphical View</button>
-                
-                <div class="bottom-buttons">
-                <small class="menu-label">Settings</small>  <!-- New label -->
-                <button class="sidebar-btn" onclick="openExportModal()">Export Progress</button>
-                <button class="sidebar-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
-                <button class="sidebar-btn" onclick="openGoalModal()">Set Weekly Goal</button>
-            </div>
-            </div>
+    <div class="sidebar-menu">
+        <small class="menu-label">Views</small>
+        <button class="sidebar-btn active" onclick="switchView('list')">List View</button>
+        <button class="sidebar-btn" onclick="switchView('calendar')">Calendar View</button>
+        <button class="sidebar-btn" onclick="switchView('analytics')">Graphical View</button>
+        
+        <div class="bottom-buttons">
+            <small class="menu-label">Settings</small>
+            <button class="sidebar-btn" onclick="openExportModal()">Export Progress</button>
+            <button class="sidebar-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+            <button class="sidebar-btn" onclick="openGoalModal()">Set Weekly Goal</button>
+            <!-- New Shortcut Keys button -->
+            <button class="sidebar-btn" id="shortcutKeysBtn">
+                Shortcut Keys
+                <span class="shortcut-hint">?</span>
+            </button>
+        </div>
+    </div>
+</div>
+
             <div class="sidebar-header">
        <div class="user-icon">
     <img src="https://i.ibb.co/yFCx0vpN/20240627-004715.jpg" alt="User Photo">
@@ -2181,6 +2225,23 @@ transform: translateX(0%);
                     </div>
                 </div>
             </div>
+
+            
+<!-- Modal HTML (add at bottom of body) -->
+<div id="shortcutModal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>Keyboard Shortcuts</h3>
+        <ul class="shortcut-list">
+            <li><kbd>/</kbd> Focus search bar</li>
+            <li><kbd>Shift</kbd> + <kbd>L</kbd> List view</li>
+            <li><kbd>Shift</kbd> + <kbd>C</kbd> Calendar view</li>
+            <li><kbd>Shift</kbd> + <kbd>G</kbd> Graphical view</li>
+            <li><kbd>Ctrl</kbd> + <kbd>D</kbd> Toggle dark mode</li>
+            <li><kbd>Esc</kbd> Close any modal</li>
+        </ul>
+    </div>
+</div>
 
             <div id="goalModal" class="modal">
                 <div class="modal-content">
