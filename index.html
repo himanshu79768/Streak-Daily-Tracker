@@ -1207,18 +1207,30 @@ transform: translateX(0%);
 
  /* When sidebar is open, move hamburger to right */
     .sidebar.open ~ .hamburger {
-         margin-right: 0;
-    margin-left: auto; /* Pushes to right when sidebar opens */
-        transform: none; /* Remove transform if using left positioning */
-z-index: 1100;
+          opacity: 0;
+  transform: scale(0);
+  pointer-events: none; /* Disable clicks */
 
     }
+
+            .logo {
+  display: none; /* Logo hidden by default */
+}
+
+            .sidebar.open ~ .header .logo {
+  display: block; /* Show logo */
+  animation: fadeIn 0.3s ease; /* Optional fade effect */
+}
         
 .search-box { 
                  left: 4px;
             }
        
     }
+        @keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
         /* PC Layout Restoration */
 @media (min-width: 769px) {
@@ -1248,6 +1260,8 @@ z-index: 1100;
 </head>
 <body>
     <div class="container">
+        <div class="sidebar-header">
+            <img class="logo" src="https://i.ibb.co/xqMn9t2D/streaktask.png" alt="Logo"> <!-- Your logo -->
  <div class="hamburger" onclick="toggleSidebar()">☰</div>
         <div class="sidebar" id="sidebar">
             <div class="sidebar-menu">
@@ -1258,7 +1272,7 @@ z-index: 1100;
                 <button class="sidebar-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
                 <button class="sidebar-btn" onclick="openGoalModal()">Set Weekly Goal</button>
             </div>
-            <div class="sidebar-header">
+            
                 <div class="user-icon">
     <img src="https://i.ibb.co/yFCx0vpN/20240627-004715.jpg" alt="User Photo">
                 </div>
