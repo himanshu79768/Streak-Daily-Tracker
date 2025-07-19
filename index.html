@@ -1207,8 +1207,8 @@ transform: translateX(0%);
 
  /* When sidebar is open, move hamburger to right */
     .sidebar.open ~ .hamburger {
-         left: calc(240px - 40px); /* sidebar width - (icon width + padding) */
-        right: auto;
+         margin-right: 0;
+    margin-left: auto; /* Pushes to right when sidebar opens */
         transform: none; /* Remove transform if using left positioning */
 z-index: 1100;
 
