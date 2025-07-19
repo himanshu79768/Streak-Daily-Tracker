@@ -706,12 +706,6 @@ function toggleDarkMode() {
     saveProgress();
 }
 
-document.addEventListener('keydown', function (event) {
-  // Shift + D → Dark mode
-  if (event.shiftKey && event.code === 'KeyD') {
-    toggleDarkMode();
-  }
-
 function openGoalModal() {
     document.getElementById('goalModal').classList.add('active');
     document.body.classList.add('modal-open');
