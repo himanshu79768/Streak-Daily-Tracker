@@ -243,11 +243,6 @@ document.querySelector('.hamburger').addEventListener('click', function(e) {
     toggleSidebar();
 });
 
-function toggleUserModal() {
-    const modal = document.getElementById('userInfoModal');
-    modal.style.display = (modal.style.display === 'block') ? 'none' : 'block';
-}
-
 function toggleSidebar() {
     if (window.innerWidth <= 768) {
         const sidebar = document.getElementById('sidebar');
