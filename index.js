@@ -42,6 +42,11 @@ function updateDateTime() {
     const now = new Date();
     document.getElementById('dateTime').textContent = formatDateTime(now);
 }
+function toggleUserModal() {
+    const modal = document.getElementById('userInfoModal');
+    modal.style.display = (modal.style.display === 'block') ? 'none' : 'block';
+}
+
 
 document.addEventListener('keydown', function (event) {
   // Shift + D → Dark mode
