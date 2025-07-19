@@ -1201,15 +1201,15 @@ transform: translateX(0%);
         margin: 10px 0 10px 16px; /* Add some margin instead */
         z-index: 1100;
         top: 16px;
-        left: 6px; /* Initial position on left */
+        left: 3px; /* Initial position on left */
         transition: left 0.25s cubic-bezier(0.32, 0.72, 0, 1); /* Smooth transition */
     }
 
  /* When sidebar is open, move hamburger to right */
     .sidebar.open ~ .hamburger {
-         transform: translateX(240px); /* Move by sidebar width */
-        left: auto; /* Reset left positioning */
-        right: 6px; /* Position from right edge */
+         left: calc(240px - 40px); /* sidebar width - (icon width + padding) */
+        right: auto;
+        transform: none; /* Remove transform if using left positioning */
 z-index: 1100;
 
     }
