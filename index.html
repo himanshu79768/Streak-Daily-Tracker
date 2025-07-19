@@ -1197,7 +1197,6 @@ transform: translateX(0%);
         display: block;
         font-size: 24px;
         cursor: pointer;
-        
         margin: 10px 0 10px 16px; /* Add some margin instead */
         z-index: 1100;
         top: 16px;
@@ -1212,20 +1211,6 @@ transform: translateX(0%);
   pointer-events: none; /* Disable clicks */
 
     }
-
-            .logo {
-  position: absolute;
-  left: 16px; /* Adjust to match hamburger's position */
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-            .sidebar.open ~ .header .logo {
-   opacity: 1; /* Fade in logo */
-  z-index: 11; /* Ensures logo appears above hamburger's space */
-}
         
 .search-box { 
                  left: 4px;
@@ -1266,7 +1251,6 @@ transform: translateX(0%);
 <body>
     <div class="container">
         <div class="sidebar-header">
-            <img class="logo" src="https://i.ibb.co/xqMn9t2D/streaktask.png" alt="Logo"> <!-- Your logo -->
  <div class="hamburger" onclick="toggleSidebar()">☰</div>
         <div class="sidebar" id="sidebar">
             <div class="sidebar-menu">
