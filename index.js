@@ -50,6 +50,16 @@ document.addEventListener('keydown', function (event) {
   }
 });
 
+document.addEventListener('keydown', function(event) {
+    // Only trigger if not typing in an input or textarea
+    const isTyping = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+    
+    if (event.key === '/' && !isTyping) {
+        event.preventDefault(); // Prevent '/' from appearing in the search bar
+        document.getElementById('searchTasks').focus();
+    }
+});
+
 function generateSchedule() {
     schedule = [];
     // Fixed start date - this should never change
