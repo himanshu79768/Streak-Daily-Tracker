@@ -2000,8 +2000,13 @@ transform: translateX(0%);
             <img src="https://i.ibb.co/yFCx0vpN/20240627-004715.jpg" alt="User Photo">
         </div>
         <div class="user-name">Himanshu B</div>
-    <button class="user-menu-btn">⋮</button>
+    <button class="user-menu-btn" onclick="openUserPopup()">⋮</button>
             </div>
+<!-- Popup directly after the button -->
+<div id="userPopup" class="user-popup" style="display: none;">
+    <p><strong>Name:</strong> Himanshu B</p>
+    <p><strong>Email:</strong> himanshu@example.com</p>
+</div>
    </div>
          <div class="overlay" id="overlay"></div> 
   <div class="hamburger" onclick="toggleSidebar()">☰</div>
