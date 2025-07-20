@@ -30,13 +30,6 @@ let currentView = 'list';
 let weeklyChart;
 let weeklyGoal = 50;
 
-
-function openUserPopup() {
-    const popup = document.getElementById('userPopup');
-    popup.style.display = 'block';
-}
-
-
 function formatDate(date) {
     return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
