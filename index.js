@@ -737,7 +737,7 @@ function toggleDarkMode() {
 
     setTimeout(() => {
         if (document.body.classList.contains('dark-mode')) {
-            metaThemeColor.setAttribute('content', '#212121');
+            metaThemeColor.setAttribute('content', '#0f0f0f');
             button.textContent = 'Toggle Light Mode';
         } else {
             metaThemeColor.setAttribute('content', '#FFFFFF');
