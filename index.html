@@ -77,7 +77,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-background-color: rgba(0,0,0,.4);
+background-color: rgba(0,0,0,.5);
         opacity: 0;
 transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 transform: translateX(0%);
@@ -276,13 +276,13 @@ transform: translateX(0%);
 .dark-mode .search-box:hover {
   border-color: #2d6bc9;
   background-color: #000000;
-  box-shadow: 0 0 0 4px rgba(45, 107, 201, 0.1);
+  box-shadow: 0 0 0 2px rgba(45, 107, 201, 0.1);
 }
 
 .dark-mode .search-box:focus {
   border-color: #313131;
   background-color: #000000;
-  box-shadow: 0 0 0 4px rgba(45, 107, 201, 0.1);
+  box-shadow: 0 0 0 2px rgba(45, 107, 201, 0.1);
 }
 
         .search-box:focus {
@@ -400,8 +400,8 @@ transform: translateX(0%);
         }
 
         .dark-mode .control-input, .dark-mode .control-select {
-            background: #171717;
-            color: #6e6e6e;
+            background: #1e1e1e;
+            color: #9e9d9d;
             border: none;
         }
 
@@ -582,7 +582,8 @@ transform: translateX(0%);
             background: #ecf2fe;
             border-radius: 5px;
             overflow: hidden;
-            margin-top: 14px;
+            margin-top: 16px;
+            margin-bottom: 12px;
         }
 
         .dark-mode .progress-bar {
@@ -620,28 +621,14 @@ transform: translateX(0%);
             background: #1e1e1e;
         }
 
-        .border-blue { border-left-color: #3E9020; }
+        .border-blue { 
+         border-left-color: #3E9020;
+            border-left: 2px;
+         }
 .border-green { border-left-color: #D53AC9; }
 .border-red { border-left-color: #3843D3; }
 .border-yellow { border-left-color: #E7C30E; }
 
-        /* Hover Backgrounds - Light Mode */
-.border-blue:hover { 
-    background: rgba(68, 238, 133, 0.125); 
-   
-}
-.border-green:hover { 
-    background: rgba(238, 68, 224, 0.125); 
-  
-}
-.border-red:hover { 
-    background: rgba(68, 80, 238, 0.125);
- 
-}
-.border-yellow:hover { 
-    background: rgba(243, 205, 18, 0.125);
-    
-}
 
 /* Hover Background - Dark Mode */
 .dark-mode .subject-card:hover {
