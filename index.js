@@ -229,6 +229,7 @@ const tasksHTML = filteredTasks.map(task => `
                 <div class="day-title" style="${dateStyle}">${formattedDate}</div>
                 <div class="day-progress">${dayProgress}% Complete</div>
             </div>
+            <hr class="divider"/>
             <div class="task-list">
                 ${tasksHTML}
             </div>
