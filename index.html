@@ -729,7 +729,7 @@ transform: translateX(0%);
 }
 
 .day-block.today {
-    border-left: 2px solid #38a169;
+    border-left: 1.5px solid #38a169;
 }
 
 .day-block:hover {
@@ -767,31 +767,48 @@ transform: translateX(0%);
         }
 
         .day-title {
-            font-size: 1.125rem;
-            font-weight: 600;
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #878789;
+        }
+
+         .dark-mode .day-title {
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #646567;
         }
 
         .divider {
-            height: 1px;
-            background-color: #000;
+            height: 0.5px;
+            background-color: #878789;
             margin: 10px auto 16px auto;
             border: none;
-            width: 90%;
+            width: 95%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .dark-mode .divider {
+            height: 0.5px;
+            background-color: #646567;
+            margin: 10px auto 16px auto;
+            border: none;
+            width: 95%;
             margin-left: auto;
             margin-right: auto;
         }
 
         .day-progress {
             font-size: 0.875rem;
-            color: #718096;
-            background: #edf2f7;
+            color: #878789;
+            background: transparent;
             padding: 4px 8px;
             border-radius: 12px;
         }
 
         .dark-mode .day-progress {
-            background: #373669;
-            color: #dcdbf6;
+            background: transparent;
+            color: #646567;
         }
 
         .task-list {
