@@ -91,6 +91,15 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
+console.log('JS file loaded');
+
+function openUserPopup() {
+    console.log('openUserPopup triggered');
+    const popup = document.getElementById('userPopup');
+    popup.style.display = 'block';
+}
+
+
 function generateSchedule() {
     schedule = [];
     // Fixed start date - this should never change
