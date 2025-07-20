@@ -614,7 +614,7 @@ transform: translateX(0%);
             background: #fafafa;
             border-radius: 10px;
             padding: 12px;
-            border-left: 1.5px solid #3E9020;
+            border-left: 2px solid #3E9020;
             transition: background-color 0.4s ease;
         }
 
@@ -678,7 +678,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .milestone {
-            border: 1.5px #373669;
+            border: 2px solid #373669;
             color: #dcdbf6;
             background: transparent;
         }
@@ -704,7 +704,6 @@ transform: translateX(0%);
     transition: box-shadow 0.2s ease;
     opacity: 0;
     animation: fadeIn 0.5s ease forwards;
-     width: 95%;
 }
 
 .dark-mode .day-block {
@@ -725,22 +724,9 @@ transform: translateX(0%);
 }
 
 .dark-mode .day-block.completed {
-    background: transparent;
-    border: 1px solid transparent;
-    animation: borderReveal 0.5s ease-out forwards;
+    border: 2px #ffffff;
 }
-
-@keyframes borderReveal {
-    0% {
-        border-left: 1px solid #38a169;
-        border-top: 1px solid transparent;
-        border-right: 1px solid transparent;
-        border-bottom: 1px solid transparent;
-    }
-    100% {
-        border: 1px solid #38a169;
-    }
-}
+    
 .day-block.past {
     border-left: 1px solid #e53e3e; /* Red border for passed days */
     background: #fff1f0; /* Light red background for completed past days */
@@ -776,7 +762,7 @@ transform: translateX(0%);
 
         .divider {
             height: 0.5px;
-            background-color: #f5f5f5;
+            background-color: #8e8e8e;
             margin: 8px auto 16px auto;
             border: none;
             width: 97%;
