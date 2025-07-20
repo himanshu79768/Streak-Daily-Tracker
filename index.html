@@ -178,7 +178,8 @@ transform: translateX(0%);
         }
 
         .dark-mode .sidebar-btn {
-            color: #e4e3e2;
+            color: #fff;
+            background-color: transparent;
         }
 
         .menu-label {
@@ -200,7 +201,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .sidebar-btn:hover {
-            background: #414040;
+            background: #333333;
             color: #ffffff;
         }
 
@@ -210,8 +211,8 @@ transform: translateX(0%);
             font-weight: 500;
         }
         .dark-mode .sidebar-btn.active {
-            background: #414040;
-            color: #f7f7f7;
+            background: #283142;
+            color: #6DA2FE;
         }
 
         .hamburger {
@@ -268,8 +269,7 @@ transform: translateX(0%);
         }
 
        .dark-mode .search-box {
-  background: #171717;
-  
+  background: #1e1e1e;
   color: #e2e8f0;
 }
 
@@ -343,7 +343,7 @@ transform: translateX(0%);
         }
 
          .dark-mode .stat-card {
-            background: #171717;
+            background: #1e1e1e;
             
         }
 
@@ -369,7 +369,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .controls {
-            background: #1e1e1e;
+            background: transparent;
         }
 
         .controls-grid {
@@ -513,7 +513,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .control-group #monthFilter:hover{
-            background-color: #0c0c0c;
+            background-color: #1e1e1e;
             
         }
 
@@ -527,7 +527,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .control-group #subjectFilter:hover{
-            background-color: #0c0c0c;
+            background-color: #1e1e1e;
            
         }
 
@@ -541,7 +541,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .control-group #priorityFilter:hover{
-            background-color: #0c0c0c;
+            background-color: #1e1e1e;
            
         }
 
@@ -555,7 +555,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .control-group #statusFilter:hover{
-            background-color: #0c0c0c;
+            background-color: #1e1e1e;
            
         }
 
@@ -573,7 +573,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .progress-section {
-            background: #1e1e1e;
+            background: transparent;
         }
 
         .progress-bar {
@@ -586,7 +586,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .progress-bar {
-            background: #4a5568;
+            background: #3c3c3c;
             
         }
 
@@ -595,6 +595,10 @@ transform: translateX(0%);
             background: #4b6fe1;
             border-radius: 5px;
             transition: width 0.5s ease;
+        }
+
+        .dark-mode .progress {
+            background-color: #283142;
         }
 
         .subject-progress {
@@ -613,7 +617,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .subject-card {
-            background: #171717;
+            background: #1e1e1e;
         }
 
         .border-blue { border-left-color: #3E9020; }
@@ -659,7 +663,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .subject-bar {
-            background: #4a5568;
+            background: #3c3c3c;
         }
 
         .subject-progress-fill {
@@ -667,6 +671,10 @@ transform: translateX(0%);
             background: #3182ce;
             transition: width 0.5s ease;
         }
+        .dark-mode .subject-progress-fill {
+            background: #283142;
+        }
+
 
         .milestones {
             display: flex;
@@ -704,7 +712,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .schedule-container {
-            background: #1e1e1e;
+            background: transparent;
         }
  .day-block {
     background: #fafafa;
@@ -718,7 +726,7 @@ transform: translateX(0%);
 }
 
 .dark-mode .day-block {
-    background: #414040;
+    background: #1e1e1e;
 }
 
 .day-block.today {
@@ -798,7 +806,7 @@ transform: translateX(0%);
         }
 
         .dark-mode .task-item {
-            background: #1e1e1e;
+            background: transparent;
         }
 
         .task-item:hover {
@@ -836,12 +844,6 @@ transform: translateX(0%);
         .dark-mode .task-item.completed .task-text {
             color: #a0aec0;
         }
-
-
-    .dark-mode .task-item {
-        background: #1e1e1e;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-    }
 
 
 /* Completed Task Styling */
@@ -1250,10 +1252,6 @@ transform: translateX(0%);
             border: 1px #e6e6e6;
         }
 
-         .dark-mode .stat-card {
-            background: #171717;
-            
-        }
 
         /* PC Layout Restoration */
 @media (min-width: 769px) {
