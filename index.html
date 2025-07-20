@@ -71,17 +71,19 @@
         }
 
         .user-popup {
+    .user-popup {
     display: none;
-    position: absolute;  /* or fixed if you want it relative to the screen */
-    top: 50px;           /* adjust based on your button position */
+    position: absolute;
+    top: 60px;  /* Adjust to move below the 3 dots */
     right: 20px;
-    background: white;
+    background: #fff;
     border: 1px solid #ccc;
-    padding: 10px;
     border-radius: 8px;
+    padding: 10px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-    z-index: 1100;         /* ensures it stays above sidebar */
-        }
+    z-index: 1100;
+                 /* ensures it stays above sidebar */
+    }
 
         .overlay {
         display: none;
@@ -1980,6 +1982,7 @@ transform: translateX(0%);
 <body>
     <div class="container">
    <div class="sidebar" id="sidebar">
+       <div class="sidebar-header">
             <div class="sidebar-menu">
                 <small class="menu-label">Views</small>  <!-- New label -->
                 <button class="sidebar-btn active" onclick="switchView('list')">List View</button>
@@ -1993,18 +1996,17 @@ transform: translateX(0%);
                 <button class="sidebar-btn" onclick="openGoalModal()">Set Weekly Goal</button>
                 </div>
             </div>
-            <div class="sidebar-header">
         <div class="user-icon">
             <img src="https://i.ibb.co/yFCx0vpN/20240627-004715.jpg" alt="User Photo">
         </div>
         <div class="user-name">Himanshu B</div>
     <button class="user-menu-btn" onclick="openUserPopup()">⋮</button>
-
+       </div>
 <div id="userPopup" style="display: none;">
     <p>This is a simple popup/modal!</p>
 </div>
-            </div>
    </div>
+    </div>
          <div class="overlay" id="overlay"></div> 
   <div class="hamburger" onclick="toggleSidebar()">☰</div>
             
