@@ -70,6 +70,19 @@
 
         }
 
+        .user-popup {
+    display: none;
+    position: absolute;  /* or fixed if you want it relative to the screen */
+    top: 50px;           /* adjust based on your button position */
+    right: 20px;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    z-index: 1100;         /* ensures it stays above sidebar */
+        }
+
         .overlay {
         display: none;
         position: fixed;
