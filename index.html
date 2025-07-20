@@ -343,11 +343,6 @@ transform: translateX(0%);
             
         }
 
-        .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
         .stat-number {
             font-size: 1.75rem;
             font-weight: 700;
@@ -1242,6 +1237,19 @@ transform: translateX(0%);
             }
        
     }
+
+        .stat-card {
+            background: #fafafa;
+            border-radius: 13px;
+            padding: 16px;
+            text-align: center;
+            border: 1px #f2f2f2;
+        }
+
+         .dark-mode .stat-card {
+            background: #171717;
+            
+        }
 
         /* PC Layout Restoration */
 @media (min-width: 769px) {
