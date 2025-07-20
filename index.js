@@ -43,6 +43,11 @@ function updateDateTime() {
     document.getElementById('dateTime').textContent = formatDateTime(now);
 }
 
+function openUserPopup() {
+    const popup = document.getElementById('userPopup');
+    popup.style.display = 'block';
+}
+
 document.addEventListener('keydown', function (event) {
   // Shift + D → Dark mode
   if (event.shiftKey && event.code === 'KeyD') {
