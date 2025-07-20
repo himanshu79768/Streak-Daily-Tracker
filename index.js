@@ -30,6 +30,13 @@ let currentView = 'list';
 let weeklyChart;
 let weeklyGoal = 50;
 
+
+function openUserPopup() {
+    const popup = document.getElementById('userPopup');
+    popup.style.display = 'block';
+}
+
+
 function formatDate(date) {
     return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
@@ -50,11 +57,6 @@ document.addEventListener('keydown', function (event) {
     toggleDarkMode();
   }
 });
-
-function openUserPopup() {
-    const popup = document.getElementById('userPopup');
-    popup.style.display = 'block';
-}
 
 document.addEventListener('keydown', function(event) {
     // Only trigger if not typing in an input or textarea
