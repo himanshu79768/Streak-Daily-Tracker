@@ -245,19 +245,26 @@ document.querySelector('.hamburger').addEventListener('click', function(e) {
     toggleSidebar();
 });
 
-function toggleSidebar() {
+function toggleSidebar(forceClose = false) {
     if (window.innerWidth <= 768) {
         const sidebar = document.getElementById('sidebar');
         const isOpening = !sidebar.classList.contains('open');
         
-        sidebar.classList.toggle('open');
-        document.getElementById('overlay').classList.toggle('active');
-        document.body.classList.toggle('modal-open', isOpening);
+        if (forceClose) {
+            sidebar.classList.remove('open');
+            document.getElementById('overlay').classList.remove('active');
+            document.body.classList.remove('modal-open');
+        } else {
+            sidebar.classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('active');
+            document.body.classList.toggle('modal-open', isOpening);
+        }
     }
 }
-// Swipe detection with improved threshold
+
+// Swipe detection
 let touchStartX = 0;
-const SWIPE_THRESHOLD = 60; // Increased threshold for better UX
+const SWIPE_THRESHOLD = 60;
 
 document.addEventListener('touchstart', (e) => {
     if (window.innerWidth > 768) return;
@@ -267,9 +274,6 @@ document.addEventListener('touchstart', (e) => {
 document.addEventListener('touchmove', (e) => {
     if (window.innerWidth > 768) return;
     const touchX = e.touches[0].clientX;
-    const sidebar = document.getElementById('sidebar');
-    
-    // Prevent scrolling when swiping horizontally
     if (Math.abs(touchX - touchStartX) > 10) {
         e.preventDefault();
     }
@@ -279,15 +283,14 @@ document.addEventListener('touchend', (e) => {
     if (window.innerWidth > 768) return;
     const touchEndX = e.changedTouches[0].clientX;
     const swipeDistance = touchEndX - touchStartX;
-    const sidebar = document.getElementById('sidebar');
-    const isOpen = sidebar.classList.contains('open');
+    const isOpen = document.getElementById('sidebar').classList.contains('open');
 
     if (!isOpen && swipeDistance > SWIPE_THRESHOLD) {
         toggleSidebar();
     } else if (isOpen && swipeDistance < -SWIPE_THRESHOLD) {
         toggleSidebar();
     }
-}, {passive: true});
+}, {passive: true})
 
 function openSidebar() {
     const sidebar = document.getElementById('sidebar');
@@ -749,24 +752,31 @@ function toggleDarkMode() {
 
     saveProgress();
 }
-
+// Modified modal functions to close sidebar
 function openGoalModal() {
+    toggleSidebar(true); // This will close the sidebar
     document.getElementById('goalModal').classList.add('active');
     document.body.classList.add('modal-open');
 }
 
 function closeGoalModal() {
-   document.getElementById('goalModal').classList.remove('active');
+    document.getElementById('goalModal').classList.remove('active');
     document.body.classList.remove('modal-open');
 }
 
-// Close modals when clicking overlay
+
+// Close everything when clicking overlay
 document.getElementById('overlay').addEventListener('click', function() {
-    if (window.innerWidth <= 768) {
-        toggleSidebar();
-    }
+    toggleSidebar(true);
     closeExportModal();
     closeGoalModal();
+});
+
+// Auto-close sidebar when any button inside it is clicked
+document.getElementById('sidebar').addEventListener('click', function(e) {
+    if (window.innerWidth <= 768 && e.target.closest('button')) {
+        toggleSidebar(true);
+    }
 });
 
 function setWeeklyGoal() {
@@ -932,12 +942,13 @@ function exportToCSV() {
 }
 
 function openExportModal() {
+    toggleSidebar(true); // This will close the sidebar
     document.getElementById('exportModal').classList.add('active');
     document.body.classList.add('modal-open');
 }
 
 function closeExportModal() {
-     document.getElementById('exportModal').classList.remove('active');
+    document.getElementById('exportModal').classList.remove('active');
     document.body.classList.remove('modal-open');
 }
 
