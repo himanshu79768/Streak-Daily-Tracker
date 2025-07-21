@@ -1073,7 +1073,7 @@ transform: translateX(0%);
             gap: 12px;
         }
 
-        .export-options {
+        .export-card {
             background: #f7fafc;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
@@ -2098,15 +2098,26 @@ transform: translateX(0%);
                     </div>
                 </div>
             </div>
+            
 <div id="exportModal" class="modal">
     <div class="modal-content">
-        <h2>Export Options</h2>
-        <p>Select your preferred format to export data:</p>
+        <div class="modal-header">
+            <h2>Export Options</h2>
+        </div>
+        <div class="modal-body">
+            <p>Select your preferred format to export data:</p>
 
-        <div class="export-options">
-            <button class="export-btn" onclick="exportToPDF()">PDF Report</button>
-            <button class="export-btn" onclick="exportToCSV()">CSV File</button>
-            <button class="cancel-btn" onclick="closeExportModal()">Cancel</button>
+            <div class="export-options">
+                <div class="export-card" onclick="exportToPDF()">
+                    <h3>PDF Report</h3>
+                </div>
+                <div class="export-card" onclick="exportToCSV()">
+                    <h3>CSV File</h3>
+                </div>
+                <div class="export-card" onclick="closeExportModal()">
+                    <h3>Cancel</h3>
+                </div>
+            </div>
         </div>
     </div>
 </div>
