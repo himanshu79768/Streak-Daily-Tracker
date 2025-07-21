@@ -1025,6 +1025,7 @@ transform: translateX(0%);
             background: #ffffff;
             margin: 50% auto;
             padding: 20px;
+            padding-bottom: 0px;
             border-radius: 17px;
             width: 70%;
             max-width: 500px;
@@ -1084,18 +1085,19 @@ transform: translateX(0%);
 
       .export-card {
     background: transparent;
-    border: 1px solid #cecece;
+    border-bottom: 1px solid #cecece;
     padding: 12px;
     text-align: center;
     cursor: pointer;
     transition: all 0.2s ease;
     font-size: 13px;
     width: calc(100% + 40px);  /* Compensate modal-content padding */
-    margin: 5px -20px;         /* Negative horizontal margin to stretch beyond padding */
+    margin: 0px -20px;         /* Negative horizontal margin to stretch beyond padding */
     box-sizing: border-box;
 }
         .export-options .export-card:nth-child(1) h3 {
     color: #2C43B9;
+            border-top: 1px solid #cecece;
 }
 
 .export-options .export-card:nth-child(2) h3 {
