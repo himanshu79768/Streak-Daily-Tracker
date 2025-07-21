@@ -1023,7 +1023,7 @@ transform: translateX(0%);
 
         .modal-content {
             background: #ffffff;
-            margin: 10% auto;
+            margin: 30% auto;
             padding: 20px;
             border-radius: 17px;
             width: 70%;
@@ -1032,6 +1032,7 @@ transform: translateX(0%);
             overflow-y: auto;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
             animation: slideIn 0.3s ease;
+            animation: slideOut 0.3s ease;
         }
 
         .dark-mode .modal-content {
@@ -1043,15 +1044,13 @@ transform: translateX(0%);
             justify-content: space-between;
             align-items: center;
             margin-bottom: 15px;
+            font-size: 14px;
         }
 
-        .modal-header h2, 
-.modal-header .title-text {
-    margin: 0;
-    padding: 0;
-    line-height: 1; /* Adjust if needed */
+ .modal-header h2 {
+    text-align: center;
+    width: 100%;
 }
-
         .close {
             color: #718096;
             font-size: 24px;
@@ -1074,6 +1073,11 @@ transform: translateX(0%);
             padding: 15px 0;
         }
 
+        .modal-body p {
+    text-align: center;
+            color: #CECECE;
+}
+
         .export-options {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -1082,12 +1086,28 @@ transform: translateX(0%);
 
         .export-card {
             background: transparent;
-            border-bottom: 1px solid #000;
-            padding: 10px;
+            border-bottom: 1px solid #cecece;
+            padding: 8px;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s ease;
+            font-size: 15px;
+            width: 100%;
+            margin-top: 5px;
         }
+
+        .export-options .export-card:nth-child(1) h3 {
+    color: #2C43B9;
+}
+
+.export-options .export-card:nth-child(2) h3 {
+    color: #2C43B9;
+}
+
+.export-options .export-card:nth-child(3) h3 {
+    color: #cecece;
+    border: none;
+}
 
         .dark-mode .export-card {
             background: #171717;
