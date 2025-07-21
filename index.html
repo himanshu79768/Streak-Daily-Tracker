@@ -1023,7 +1023,7 @@ transform: translateX(0%);
 
         .modal-content {
             background: #ffffff;
-            margin: auto;
+            margin: 10% auto;
             padding: 20px;
             border-radius: 17px;
             width: 70%;
@@ -1044,6 +1044,13 @@ transform: translateX(0%);
             align-items: center;
             margin-bottom: 15px;
         }
+
+        .modal-header h2, 
+.modal-header .title-text {
+    margin: 0;
+    padding: 0;
+    line-height: 1; /* Adjust if needed */
+}
 
         .close {
             color: #718096;
@@ -1074,10 +1081,9 @@ transform: translateX(0%);
         }
 
         .export-card {
-            background: #f7fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 16px;
+            background: transparent;
+            border-bottom: 1px solid #000;
+            padding: 10px;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s ease;
