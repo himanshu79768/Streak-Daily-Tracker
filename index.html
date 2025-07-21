@@ -1017,22 +1017,15 @@ transform: translateX(0%);
 
         .modal.active {
     display: block;
-      overflow: hidden !important;      
-}
-
-        /* Block scrolling when modal is active */
-body.modal-open {
-  overflow: hidden !important;
-  position: fixed;
-  width: 100%;
-  height: 100%;
+      overflow: hidden !important;   
+             position: fixed;
 }
 
         .modal-content {
             background: #ffffff;
-            margin: 10% auto;
+            margin: auto;
             padding: 20px;
-            border-radius: 15px;
+            border-radius: 17px;
             width: 70%;
             max-width: 500px;
             max-height: 80vh;
@@ -1049,8 +1042,6 @@ body.modal-open {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #ddd;
             margin-bottom: 15px;
         }
 
@@ -2107,27 +2098,18 @@ body.modal-open {
                     </div>
                 </div>
             </div>
+<div id="exportModal" class="modal">
+    <div class="modal-content">
+        <h2>Export Options</h2>
+        <p>Select your preferred format to export data:</p>
 
-            <div id="exportModal" class="modal">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h2>Export Options</h2>
-                        <span class="close" onclick="closeExportModal()">×</span>
-                    </div>
-                    <div class="modal-body">
-                        <div class="export-options">
-                            <div class="export-card" onclick="exportToPDF()">
-                                <h3>PDF Report</h3>
-                                <p>Summary of progress and milestones</p>
-                            </div>
-                            <div class="export-card" onclick="exportToCSV()">
-                                <h3>CSV File</h3>
-                                <p>Detailed schedule data</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="export-options">
+            <button class="export-btn" onclick="exportToPDF()">PDF Report</button>
+            <button class="export-btn" onclick="exportToCSV()">CSV File</button>
+            <button class="cancel-btn" onclick="closeExportModal()">Cancel</button>
+        </div>
+    </div>
+</div>
 
             <div id="goalModal" class="modal">
                 <div class="modal-content">
