@@ -1017,8 +1017,16 @@ transform: translateX(0%);
 
         .modal.active {
     display: block;
+      overflow: hidden !important;      
 }
 
+        /* Block scrolling when modal is active */
+body.modal-open {
+  overflow: hidden !important;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
 
         .modal-content {
             background: #ffffff;
