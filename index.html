@@ -1023,16 +1023,14 @@ transform: translateX(0%);
 
         .modal-content {
             background: #ffffff;
-            margin: 30% auto;
+            margin: 50% auto;
             padding: 20px;
             border-radius: 17px;
             width: 70%;
             max-width: 500px;
             max-height: 80vh;
             overflow-y: auto;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
             animation: slideIn 0.3s ease;
-            animation: slideOut 0.3s ease;
         }
 
         .dark-mode .modal-content {
@@ -1043,8 +1041,8 @@ transform: translateX(0%);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
-            font-size: 14px;
+            margin-bottom: 13px;
+            font-size: 12px;
         }
 
  .modal-header h2 {
@@ -1075,27 +1073,27 @@ transform: translateX(0%);
 
         .modal-body p {
     text-align: center;
-            color: #CECECE;
+            color: #78787A;
 }
 
         .export-options {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
+            margin-top: 10px;
         }
 
-        .export-card {
-            background: transparent;
-            border-bottom: 1px solid #cecece;
-            padding: 8px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-size: 15px;
-            width: 100%;
-            margin-top: 5px;
-        }
-
+      .export-card {
+    background: transparent;
+    border: 1px solid #cecece;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 15px;
+    width: calc(100% + 40px);  /* Compensate modal-content padding */
+    margin: 5px -20px;         /* Negative horizontal margin to stretch beyond padding */
+    box-sizing: border-box;
+}
         .export-options .export-card:nth-child(1) h3 {
     color: #2C43B9;
 }
@@ -1105,7 +1103,7 @@ transform: translateX(0%);
 }
 
 .export-options .export-card:nth-child(3) h3 {
-    color: #cecece;
+    color: #78787A;
     border: none;
 }
 
@@ -2128,17 +2126,17 @@ transform: translateX(0%);
 <div id="exportModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-            <h2>Export Options</h2>
+            <h2>Export Data</h2>
         </div>
         <div class="modal-body">
-            <p>Select your preferred format to export data:</p>
+            <p>Choose how you'd like to export your data. The selected format will include your current progress and schedule details. Are you sure you want to export your data?</p>
 
             <div class="export-options">
                 <div class="export-card" onclick="exportToPDF()">
-                    <h3>PDF Report</h3>
+                    <h3>Export as PDF</h3>
                 </div>
                 <div class="export-card" onclick="exportToCSV()">
-                    <h3>CSV File</h3>
+                    <h3>Export as CSV</h3>
                 </div>
                 <div class="export-card" onclick="closeExportModal()">
                     <h3>Cancel</h3>
