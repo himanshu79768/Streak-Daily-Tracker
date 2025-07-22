@@ -257,44 +257,35 @@ transform: translateX(0%);
             padding: 15px;
             padding-left: 2.5rem;
           border: none;
-   border-radius: 12px;
+   border-radius: 18px;
             font-size: 15px;
             margin: 0 auto;
             display: block;
            margin-top: -25px;
-  background-color: #ffffff;
- color: #0d0c22;
+  background-color: #f2f2f7;
+ color: #000;
   transition: 0.3s ease;
   
         }
         
         .search-box:hover {
-         border-color: #3b3b3b;
-  background-color: #fff;
   box-shadow: 0 0 0 4px rgba(45, 107, 201, 0.1);
         }
 
        .dark-mode .search-box {
-  background: #1e1e1e;
-  color: #e2e8f0;
+  background-color: #00000099;
+  color: #fff;
 }
 
 .dark-mode .search-box:hover {
-  border-color: #2d6bc9;
-  background-color: #000000;
   box-shadow: 0 0 0 3px rgba(45, 107, 201, 0.1);
 }
 
 .dark-mode .search-box:focus {
-  border-color: #313131;
-  background-color: #000000;
   box-shadow: 0 0 0 3px rgba(45, 107, 201, 0.1);
 }
 
         .search-box:focus {
-           outline: none;
-  border-color: #3182ce;
-  background-color: #fff;
   box-shadow: 0 0 0 3px rgba(45, 107, 201, 0.1);
         }
 
@@ -302,7 +293,15 @@ transform: translateX(0%);
  .icon {
   position: absolute;
   left: 0.75rem;
-  fill: #9e9ea7;
+  fill: #404040;
+  width: 1.2rem;
+  height: 1.2rem;
+     margin-top: -25px;
+}
+         .dark-mode .icon {
+  position: absolute;
+  left: 0.75rem;
+  fill: #bfbfbf;
   width: 1.2rem;
   height: 1.2rem;
      margin-top: -25px;
@@ -323,14 +322,14 @@ transform: translateX(0%);
             right: 20px;
             font-size: 0.875rem;
             color: #555145;
-            background-color: #ffffff;
-            border-radius: 8px;
+            background-color: #3C3C434D;
+            border-radius: 12px;
             padding: 12px;
         }
 
         .dark-mode .date-time {
             color: #6e6e6e;
-            background-color: #171717;
+            background-color: #EBEBF54D;
         }
 
         .stats-grid {
@@ -341,16 +340,15 @@ transform: translateX(0%);
         }
 
         .stat-card {
-            background-color: #ffffff;
-            border-radius: 12px;
+            background-color: #f2f2f7;
+            border-radius: 14px;
             padding: 16px;
             text-align: center;
             
         }
 
          .dark-mode .stat-card {
-            background: #1e1e1e;
-            
+            background-color: #3C3C4399;
         }
 
         .stat-number {
