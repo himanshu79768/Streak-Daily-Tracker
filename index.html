@@ -1124,8 +1124,6 @@ transform: translateX(0%);
 
         .goal-input {
             width: 40%;
-            padding: 10px;
-            padding-bottom: 15px;
             margin-bottom: 10px;
             background-color: #fafafa;
             border: 1px solid #e6e6e6;
@@ -1133,7 +1131,9 @@ transform: translateX(0%);
             display: block;
             margin: auto;
             text-align: center;
-            height: 45px;
+            height: 44px;
+line-height: 44px;
+padding: 0 12px;
         }
 
         .goal-input:focus {
@@ -2191,7 +2191,7 @@ transform: translateX(0%);
                 Enter a percentage for how much you aim to complete this week.
             </p>
 
-            <input type="number" id="weeklyGoal" class="goal-input" min="0" max="100" value="50" placeholder="Enter percentage">
+            <input type="number" id="weeklyGoal" class="goal-input" min="0" max="100" value="50" placeholder="Enter %">
 
             <div class="export-options">
                 <div class="export-card" onclick="setWeeklyGoal()">
