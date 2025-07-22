@@ -366,54 +366,107 @@ transform: translateX(0%);
             color: #6e6e6e;
         }
 
-        .controls {
-            background: transparent;
-            padding: 20px;
-            margin-bottom: 24px;
-        }
+    /* Enhanced iOS Style Dropdown */
+.control-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  padding: 10px 36px 10px 12px; /* Right padding for arrow */
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  color: #1a202c;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
 
-        .dark-mode .controls {
-            background: transparent;
-        }
+.dark-mode .control-select {
+  background-color: #1e1e1e;
+  color: #e2e8f0;
+  border-color: #2d3748;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239e9d9d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
 
-        .controls-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            column-gap: 16px;
-            row-gap: 24px;
-        }
+.control-select:focus {
+  outline: none;
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+}
 
-        .control-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin: 4px;
-        }
+.dark-mode .control-select:focus {
+  border-color: #63b3ed;
+  box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.3);
+}
 
-        .control-group label {
-            font-weight: 600;
-            font-size: 0.875rem;
-        }
+/* For better mobile experience */
+@media (max-width: 768px) {
+  .control-select {
+    padding: 12px 36px 12px 12px;
+    font-size: 16px;
+  }
+  
+  /* This ensures native picker appears on mobile for better UX */
+  select {
+    touch-action: manipulation;
+  }
+}
 
-        .control-input, .control-select {
-            padding: 10px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.2s ease;
-            background-color: #fff;
-        }
+/* Your existing styles (unchanged) */
+.controls {
+  background: transparent;
+  padding: 20px;
+  margin-bottom: 24px;
+}
 
-        .dark-mode .control-input, .dark-mode .control-select {
-            background: #1e1e1e;
-            color: #9e9d9d;
-            border: none;
-        }
+.dark-mode .controls {
+  background: transparent;
+}
 
-        .control-input:focus, .control-select:focus {
-            outline: none;
-            border-color: #3182ce;
-        }
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  column-gap: 16px;
+  row-gap: 24px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px;
+}
+
+.control-group label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.control-input {
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+  background-color: #fff;
+}
+
+.dark-mode .control-input {
+  background: #1e1e1e;
+  color: #9e9d9d;
+  border: none;
+}
+
+.control-input:focus {
+  outline: none;
+  border-color: #3182ce;
+}
 
         .btn {
             background: #3182ce;
