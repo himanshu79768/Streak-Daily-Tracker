@@ -270,16 +270,23 @@ transform: translateX(0%);
   background-color: #f2f2f7;
  color: #000;
   transition: 0.3s ease;
-  
+            
         }
         
         
 
        .dark-mode .search-box {
-  background-color: #00000099;
+  background-color: #2c2c2e;
   color: #fff;
 }
-
+.search-box:focus {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12),
+            0 3px 6px rgba(0, 0, 0, 0.08);
+}
+        .search-box:active {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12),
+            0 3px 6px rgba(0, 0, 0, 0.08);
+        }
 
 
 
@@ -697,17 +704,15 @@ transform: translateX(0%);
             background: transparent;
         }
  .day-block {
-    
+    background: #f2f2f7;
     border-radius: 13px;
     padding: 14px;
     margin-bottom: 17px;
     opacity: 0;
     animation: fadeIn 0.5s ease forwards;
-     background: rgba(255, 255, 255, 0.15);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1),
-                0 1px 3px rgba(0, 0, 0, 0.15);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12),
+            0 3px 6px rgba(0, 0, 0, 0.08);
+  
 }
 
 .dark-mode .day-block {
@@ -1307,7 +1312,6 @@ padding: 0 12px;
     }
 
         .stat-card {
-            background: #ffffff;
             border-radius: 13px;
             padding: 16px;
             text-align: center;
