@@ -1117,6 +1117,17 @@ transform: translateX(0%);
     font-weight: 400;
 }
 
+        #goalModal .cancel-card h3 {
+    color: #78787A;/* iOS-style red for cancel */
+            font-weight: 400;
+        }
+
+        .goal-input {
+            width: 100%;
+            padding: 10px;
+            background-color: #fafafa;
+        }
+
         .dark-mode .export-card {
             background: #171717;
             
@@ -2167,14 +2178,14 @@ transform: translateX(0%);
                 Enter a percentage for how much you aim to complete this week.
             </p>
 
-            <input type="number" id="weeklyGoal" class="control-input" min="0" max="100" value="50" placeholder="Enter percentage">
+            <input type="number" id="weeklyGoal" class="goal-input" min="0" max="100" value="50" placeholder="Enter percentage">
 
             <div class="export-options">
                 <div class="export-card" onclick="setWeeklyGoal()">
                     <h3>Set Goal</h3>
                 </div>
-                <div class="export-card" onclick="closeGoalModal()">
-                    <h3>Cancel</h3>
+                <div class="export-card cancel-card" onclick="closeGoalModal()">
+    <h3>Cancel</h3>
                 </div>
             </div>
         </div>
