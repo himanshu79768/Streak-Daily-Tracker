@@ -230,6 +230,7 @@ transform: translateX(0%);
         position: absolute;
         top: 16px;
         left: 8px;
+            display: none;
         }
 
         .sidebar.open ~ .hamburger {
@@ -1357,13 +1358,13 @@ padding: 0 12px;
         @media (max-width: 768px) {
     .hamburger {
         position: absolute; /* Reset position to avoid absolute conflicts */
-        display: block;
         font-size: 24px;
         cursor: pointer;
         margin: 10px 5px 10px 10px;
         z-index: 1100;
         left: 14px; /* Reset the left shift */
         margin-left: 0px; /* Add spacing instead */
+        display: none;
         }
            
 .search-box { 
