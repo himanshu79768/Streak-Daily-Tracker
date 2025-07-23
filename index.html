@@ -259,10 +259,18 @@ transform: translateX(0%);
             align-items: flex-start;
         }
 
+        .title-search-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+        }
+
         .page-title {
   font-size: 25px;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin: 0 0 10px 0 !important; /* force bottom margin */
+  padding: 0;
   color: #000; /* Or dark grey like iOS: #1C1C1E */
         }
 
@@ -2010,7 +2018,8 @@ padding: 0 12px;
             
         <div class="content">
             <div class="header">
-                <h1 class="page-title">Tasks</h1>
+                 <div class="title-search-wrapper">
+      <h1 class="page-title">Tasks</h1>
                  <div class="group">
                 <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
       <g>
